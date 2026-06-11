@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lechtal · Aktuelles · Guide · Kultur</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#1b1a17;
+    --paper:#f3efe4;
+    --card:#fbf9f2;
+    --river:#2f5d62;
+    --river-deep:#1f3f43;
+    --ochre:#c0682a;
+    --line:#d8d1bf;
+    --muted:#6b6557;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    padding:24px 16px 60px;
+  }
+  .sheet{max-width:760px;margin:0 auto}
+
+  /* Masthead */
+  .mast{
+    border-bottom:3px double var(--ink);
+    padding-bottom:14px;
+    margin-bottom:6px;
+  }
+  .mast .kicker{
+    font-family:'Inter';font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--ochre);font-weight:600;
+  }
+  .mast h1{
+    font-family:'Fraunces';font-weight:900;font-size:clamp(40px,9vw,72px);
+    line-height:.95;letter-spacing:-.02em;margin:6px 0 4px;
+  }
+  .mast .sub{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    font-size:12.5px;color:var(--muted);font-weight:500;
+    border-top:1px solid var(--line);padding-top:8px;margin-top:8px;
+  }
+
+  .lede{
+    font-family:'Fraunces';font-size:18px;font-weight:400;font-style:italic;
+    color:var(--river-deep);margin:20px 0 30px;line-height:1.5;
+  }
+
+  /* Section header */
+  .town{margin:0 0 34px}
+  .town-head{
+    display:flex;align-items:baseline;gap:12px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:16px;
+  }
+  .town-head h2{
+    font-family:'Fraunces';font-weight:600;font-size:27px;letter-spacing:-.01em;
+  }
+  .town-head .tag{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-left:auto;
+  }
+
+  /* Event card */
+  .ev{
+    display:grid;grid-template-columns:84px 1fr;gap:16px;
+    background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--river);
+    padding:14px 16px;margin-bottom:12px;border-radius:2px;
+  }
+  .ev.fest{border-left-color:var(--ochre)}
+  .ev .date{
+    text-align:center;border-right:1px solid var(--line);padding-right:14px;
+  }
+  .ev .date .d{font-family:'Fraunces';font-weight:600;font-size:26px;line-height:1}
+  .ev .date .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:600;margin-top:3px}
+  .ev .date .range{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+  .ev .body h3{font-family:'Fraunces';font-weight:600;font-size:17.5px;line-height:1.2;margin-bottom:4px}
+  .ev .body .meta{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:5px}
+  .ev .body p{font-size:13.5px;color:#3a372f}
+  .ev .body .cat{
+    display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:600;color:var(--river-deep);background:#e4e9e1;
+    padding:2px 7px;border-radius:2px;margin-top:7px;
+  }
+  .ev.fest .body .cat{color:#7a3d12;background:#f0e0d0}
+
+  .note{
+    font-size:12.5px;color:var(--muted);font-style:italic;
+    border-left:2px solid var(--line);padding-left:12px;margin-top:6px;
+  }
+
+  /* Umkreis-Rubrik */
+  .umkreis-head{
+    border-bottom:2px solid var(--ink);padding-bottom:6px;margin:6px 0 6px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  .umkreis-head h2{font-family:'Fraunces';font-weight:600;font-size:27px;letter-spacing:-.01em}
+  .umkreis-head .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-left:auto}
+  .umkreis-intro{font-size:13px;color:var(--muted);margin-bottom:16px;font-style:italic}
+  .ort-badge{
+    display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:700;color:#fff;background:var(--river-deep);
+    padding:2px 8px;border-radius:2px;margin-bottom:5px;
+  }
+  .ort-badge .km{opacity:.7;font-weight:500;margin-left:4px}
+
+  /* Ticket / Infos button */
+  .ev .links{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    text-decoration:none;padding:5px 11px;border-radius:3px;
+    border:1px solid var(--river);color:var(--river);background:transparent;
+    transition:background .15s,color .15s;
+  }
+  .btn:hover{background:var(--river);color:#fff}
+  .btn.ticket{border-color:var(--ochre);color:#fff;background:var(--ochre)}
+  .btn.ticket:hover{background:#a5571f;border-color:#a5571f}
+  .btn::before{content:"→";font-weight:700}
+  .btn.ticket::before{content:"🎫";}
+
+  footer{
+    border-top:3px double var(--ink);margin-top:40px;padding-top:14px;
+    font-size:11.5px;color:var(--muted);line-height:1.6;
+  }
+  footer strong{color:var(--ink)}
+  footer a{color:var(--river);text-decoration:none}
+  .sources{margin-top:10px;font-size:10.5px}
+
+  @media (max-width:480px){
+    .ev{grid-template-columns:64px 1fr;gap:12px;padding:12px}
+    .ev .date{padding-right:10px}
+    .ev .date .d{font-size:22px}
+  }
+
+  /* Schwebende Sprung-Navigation */
+  .jumpnav{
+    position:sticky;top:0;z-index:50;
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+    margin:0 0 24px;padding:9px 4px;
+    background:rgba(243,239,228,.92);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .jumpnav .lbl{
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-right:2px;
+  }
+  .jumpnav a{
+    font-size:12px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;color:var(--river);
+    padding:4px 10px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);transition:background .15s,color .15s,border-color .15s;
+    white-space:nowrap;
+  }
+  .jumpnav a:hover{background:var(--river);color:#fff;border-color:var(--river)}
+  .jumpnav a.active{background:var(--ochre);color:#fff;border-color:var(--ochre)}
+
+  /* Sprungziele nicht unter der Leiste verstecken */
+  .town{scroll-margin-top:64px}
+
+  /* Nach-oben-Button */
+  .totop{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--river);
+    font-size:18px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+    opacity:0;pointer-events:none;transition:opacity .2s;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--river);color:#fff;border-color:var(--river)}
+
+  .jumpnav a:focus-visible,.totop:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition-duration:.01ms!important}
+  }
+  @media (max-width:480px){
+    .jumpnav{gap:5px;padding:8px 2px}
+    .jumpnav .lbl{display:none}
+    .jumpnav a{padding:4px 9px;font-size:11.5px}
+    .totop{right:12px;bottom:12px}
+  }
+
+
+/* ===== Highlights des Monats (Aufmacher) ===== */
+  .highlights{
+    background:linear-gradient(180deg,#fbf6ea,#f6efdf);
+    border:1px solid var(--line);border-top:3px solid var(--ochre);
+    border-radius:3px;padding:20px 22px 18px;margin:0 0 26px;
+  }
+  .highlights .hl-kick{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ochre);font-weight:600;
+  }
+  .highlights h2{
+    font-family:'Fraunces';font-weight:900;font-size:clamp(24px,5.5vw,33px);
+    line-height:1.02;letter-spacing:-.02em;margin:4px 0 6px;
+  }
+  .highlights .hl-sub{font-size:13.5px;color:var(--muted);font-style:italic;margin-bottom:16px;max-width:56ch}
+  .hl-list{list-style:none;display:grid;gap:10px}
+  .hl{
+    display:grid;grid-template-columns:34px 92px 1fr;gap:14px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;
+  }
+  .hl-rank{font-family:'Fraunces';font-weight:900;font-size:23px;color:var(--ochre);line-height:1}
+  .hl-when{font-size:11.5px;font-weight:600;color:var(--river-deep);text-transform:uppercase;letter-spacing:.05em;padding-top:4px;line-height:1.3}
+  .hl-body h3{font-family:'Fraunces';font-weight:600;font-size:17px;line-height:1.15;margin-bottom:3px}
+  .hl-body p{font-size:13px;color:#3a372f;margin-bottom:7px}
+  .hl-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7a3d12;background:#f0e0d0;padding:2px 7px;border-radius:2px;margin-bottom:6px}
+  .hl-links{display:flex;gap:8px;flex-wrap:wrap}
+  .hl-foot{font-size:12.5px;color:var(--muted);margin-top:15px;border-top:1px dashed var(--line);padding-top:11px}
+  .hl-foot strong{color:var(--ink)}
+  .hl-foot a{color:var(--river);text-decoration:none;border-bottom:1px solid var(--line)}
+  .hl-foot.cont{border-top:0;margin-top:5px;padding-top:0}
+  #sec-highlights{scroll-margin-top:108px}
+  @media (max-width:480px){
+    .hl{grid-template-columns:30px 1fr;gap:5px 10px}
+    .hl-when{grid-column:2}
+    .hl-body{grid-column:2}
+    .hl-rank{font-size:19px}
+  }
+
+  /* ===== Mediterran-Rubrik ===== */
+  .ev.med{border-left-color:#c25b3a}
+  .ev.med .body .cat{color:#8a3415;background:#f3ddd0}
+  .med-intro{font-size:13px;color:var(--muted);margin-bottom:16px;font-style:italic}
+  .med-intro a{color:var(--river);text-decoration:none;border-bottom:1px solid var(--line)}
+  .med-badge{
+    display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:700;color:#fff;background:#c25b3a;padding:2px 8px;border-radius:2px;margin-bottom:5px;
+  }
+
+  /* ===== Monatsvorschau-Agenda ===== */
+  .agenda{display:grid;gap:4px;margin:0 0 6px}
+  .agenda .row{
+    display:grid;grid-template-columns:64px 1fr auto;gap:13px;align-items:baseline;
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--river);
+    padding:9px 14px;border-radius:2px;
+  }
+  .agenda .row.klassik{border-left-color:var(--ochre)}
+  .agenda .dt{font-family:'Fraunces';font-weight:600;font-size:15px;color:var(--river-deep);line-height:1.15}
+  .agenda .dt small{display:block;font-family:'Inter';font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .agenda .ttl{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
+  .agenda .ttl em{font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px;display:block;margin-top:1px}
+  .agenda .sp{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--river-deep);white-space:nowrap;padding-top:2px}
+  .agenda .row.klassik .sp{color:#7a3d12}
+  @media (max-width:480px){
+    .agenda .row{grid-template-columns:54px 1fr;gap:3px 11px}
+    .agenda .sp{grid-column:2;padding-top:0;margin-top:-2px}
+  }
+
+
+/* ===== Guide-spezifische Stile ===== */
+/* Tabs */
+  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin-bottom:26px;flex-wrap:wrap;
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,239,228,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    padding-top:8px;}
+  .tab{
+    font-family:'Inter';font-size:13px;font-weight:600;letter-spacing:.02em;
+    padding:9px 16px;border:none;background:transparent;color:var(--muted);
+    cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--ink);border-bottom-color:var(--ochre)}
+
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* Section / Ring header */
+  .ring{margin:0 0 26px}
+  .ring-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--line);padding-bottom:5px;margin-bottom:14px}
+  .ring-head h2{font-family:'Fraunces';font-weight:600;font-size:21px;letter-spacing:-.01em}
+  .ring-head .dist{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-left:auto}
+
+  /* Generic item card */
+  .item{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--river);
+    padding:14px 16px;margin-bottom:11px;border-radius:2px;
+  }
+  .item.star{border-left-color:var(--gold)}
+  .item.fest{border-left-color:var(--ochre)}
+  .item .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+  .item h3{font-family:'Fraunces';font-weight:600;font-size:17px;line-height:1.2}
+  .item .award{
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    padding:2px 8px;border-radius:2px;white-space:nowrap;
+    color:#5a4410;background:#efe2b8;
+  }
+  .item .award.bib{color:#7a3d12;background:#f0e0d0}
+  .item .award.local{color:var(--river-deep);background:#dde8e4}
+  .item .award.slow{color:#2e5320;background:#d6e4cb}
+  .item .award.fal{color:#8a2b2b;background:#efd9d9}
+  .item .award.varta{color:#2b4a6a;background:#d9e2ee}
+  .item .award.gm{color:#7a1f2b;background:#f0d6da}
+  .item .award.sa{color:#3a4a2e;background:#dde4cf}
+  .item .award.gusto{color:#6a4a10;background:#efe2c2}
+  .item .award.fs{color:#1f5a52;background:#cfe6e1}
+  .item .award.reg{color:#5a4410;background:#efe2b8}
+  .item .meta{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:5px}
+  .item p{font-size:13.5px;color:#3a372f}
+  .item .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--river-deep);font-weight:600;margin:6px 0 2px}
+  .item .stats span{display:inline-flex;align-items:center;gap:4px}
+  .item .links{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    text-decoration:none;padding:5px 11px;border-radius:3px;border:1px solid var(--river);color:var(--river);background:transparent;
+    transition:background .15s,color .15s;
+  }
+  .btn:hover{background:var(--river);color:#fff}
+  .btn::before{content:"→";font-weight:700}
+
+  .lead-note{font-size:12.5px;color:var(--muted);font-style:italic;margin-bottom:18px;border-left:2px solid var(--line);padding-left:12px}
+
+  footer{border-top:3px double var(--ink);margin-top:36px;padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer strong{color:var(--ink)}
+  .sources{margin-top:10px;font-size:10.5px}
+
+  @media (max-width:480px){
+    .tab{padding:8px 11px;font-size:12px}
+    .item .top{gap:7px}
+    .ring-head{flex-wrap:wrap}
+    .ring-head .dist{margin-left:0;flex-basis:100%;margin-top:2px}
+  }
+
+  /* Accessibility */
+  .tab:focus-visible,.btn:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .panel.active{animation:none}
+  }
+  .totop{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--river);
+    font-size:18px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+    opacity:0;pointer-events:none;transition:opacity .2s;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--river);color:#fff;border-color:var(--river)}
+  .totop:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  @media (max-width:480px){.totop{right:12px;bottom:12px}}
+
+
+/* ===== Hub: oberste Seiten-Navigation ===== */
+.pagenav{position:sticky;top:0;z-index:80;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+  margin:0 0 4px;padding:10px 4px;background:rgba(243,239,228,.95);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ink);}
+.pagenav button{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.02em;
+  padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;}
+.pagenav button:hover{color:var(--ink)}
+.pagenav button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pagenav button:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+.page{display:none}
+.page.active{display:block}
+.page .jumpnav{top:52px}
+.page .tabs{top:52px}
+.town{scroll-margin-top:108px}
+#page-kultur .ring[id]{scroll-margin-top:108px}
+@media (max-width:480px){
+  .pagenav{padding:8px 2px;gap:5px}
+  .pagenav button{padding:7px 13px;font-size:12.5px}
+  .page .jumpnav{top:48px}.page .tabs{top:48px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="mast">
+    <div class="kicker">Schwifting · Lechtal · Fünfseenland</div>
+    <h1>Lechtal</h1>
+    <div class="sub">
+      <span>Lokales aus Landsberg, Gilching &amp; Umgebung</span>
+      <span>Stand: Juni 2026</span>
+    </div>
+  </header>
+
+  <nav class="pagenav" aria-label="Hauptbereiche">
+    <button class="active" data-page="page-aktuelles">📅 Aktuelles</button>
+    <button data-page="page-guide">🧭 Guide</button>
+    <button data-page="page-kultur">🎭 Kultur</button>
+  </nav>
+
+  <div class="page active" id="page-aktuelles">
+<p class="lede">Volksfestzeit am Lech, eine bewegende Ausstellung im Rathausfestsaal und die Vorboten der italienischen Sommerwochen im Fünfseenland – dazu die großen Highlights der Region von Kaltenberg bis zum Ammersee. Ein Überblick über das, was in den kommenden Wochen vor der Haustür passiert.</p>
+  <section class="highlights" id="sec-highlights" aria-label="Highlights des Monats">
+    <span class="hl-kick">Redaktions-Tipps · Juni 2026</span>
+    <h2>Die besten Termine im Monat</h2>
+    <p class="hl-sub">Wenn nur fünf, dann diese — vom Volksfest am Lech über das große Seejubiläum am Ammersee bis zum italienischen Weinfest.</p>
+    <ol class="hl-list">
+      <li class="hl">
+        <div class="hl-rank">01</div>
+        <div class="hl-when">12.–21.<br>Juni</div>
+        <div class="hl-body">
+          <span class="hl-tag">Volksfest</span>
+          <h3>Landsberger Wiesn</h3>
+          <p>„O'zapft is!" an zwei Wochenenden auf der Waitzinger Wiese — das Sommer-Volksfest direkt vor der Haustür.</p>
+          <div class="hl-links">
+            <a class="btn" href="#sec-landsberg">Im Heft</a>
+            <a class="btn" href="https://veranstaltungen.erlebe.bayern/landsberg-am-lech/" target="_blank" rel="noopener">Programm</a>
+          </div>
+        </div>
+      </li>
+      <li class="hl">
+        <div class="hl-rank">02</div>
+        <div class="hl-when">07.–21.<br>Juni</div>
+        <div class="hl-body">
+          <span class="hl-tag">Jubiläum am See</span>
+          <h3>1250 Jahre Herrsching</h3>
+          <p>Zwei Festwochen am Ammersee: Musik, Kultur und Programm von der Eröffnung mit Blaskapelle bis zu Veranstaltungen am Seeufer.</p>
+          <div class="hl-links">
+            <a class="btn" href="#sec-umkreis">Im Heft</a>
+            <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+          </div>
+        </div>
+      </li>
+      <li class="hl">
+        <div class="hl-rank">03</div>
+        <div class="hl-when">13.<br>Juni</div>
+        <div class="hl-body">
+          <span class="hl-tag">Mediterran</span>
+          <h3>Dolce Vita! Italienisches Weinfest</h3>
+          <p>Der Partnerschaftsverein Cecina–Gilching lädt nach Germering — Weine, Spezialitäten und Dolce-Vita-Stimmung als Vorgeschmack auf die Festa Italiana.</p>
+          <div class="hl-links">
+            <a class="btn" href="#sec-mediterran">Rubrik Mediterran</a>
+            <a class="btn" href="https://www.cecina-gilching.de/termin.php" target="_blank" rel="noopener">Termine</a>
+          </div>
+        </div>
+      </li>
+      <li class="hl">
+        <div class="hl-rank">04</div>
+        <div class="hl-when">13.–14.<br>Juni</div>
+        <div class="hl-body">
+          <span class="hl-tag">Festival</span>
+          <h3>Klassik 2.0 / Club · Feldafing</h3>
+          <p>Zwei Tage, zwei Orte am See: vom intimen Kammermusik-Erlebnis im Rittersaal bis zur Open Disco mit Live-Band.</p>
+          <div class="hl-links">
+            <a class="btn" href="#sec-umkreis">Im Heft</a>
+            <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+          </div>
+        </div>
+      </li>
+      <li class="hl">
+        <div class="hl-rank">05</div>
+        <div class="hl-when">ab 12.<br>Juni</div>
+        <div class="hl-body">
+          <span class="hl-tag">Ausstellung</span>
+          <h3>„Die Kunst von Zhen Shan Ren"</h3>
+          <p>Internationale Ausstellung über Kunst und die Werte Wahrhaftigkeit, Güte, Nachsicht — bereits in über 900 Städten gezeigt, jetzt in Landsberg.</p>
+          <div class="hl-links">
+            <a class="btn" href="#sec-landsberg">Im Heft</a>
+            <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <p class="hl-foot"><strong>Schon vormerken:</strong> Festa Italiana in Gilching (10.–12. Juli) und das Kaltenberger Ritterturnier (ab 10. Juli) — beide weiter unten im Heft.</p>
+    <p class="hl-foot cont"><strong>Aus dem Radio:</strong> Klassik Radio „Nacht der Filmmusik" (<a href="#sec-umkreis">01.12., Isarphilharmonie München</a>) sowie laufende Tagestipps von <a href="https://topfm.imsueden.de/veranstaltungen/" target="_blank" rel="noopener">TOP FM</a> für den Landkreis — mehr im Tab „Kultur".</p>
+  </section>
+  <nav class="jumpnav" aria-label="Schnellnavigation zu den Orten">
+    <span class="lbl">Springe zu</span>
+    <a href="#sec-highlights" data-target="sec-highlights">★ Highlights</a>
+    <a href="#sec-landsberg" data-target="sec-landsberg">Landsberg</a>
+    <a href="#sec-buehne" data-target="sec-buehne">Bühne</a>
+    <a href="#sec-gilching" data-target="sec-gilching">Gilching</a>
+    <a href="#sec-mediterran" data-target="sec-mediterran">Mediterran</a>
+    <a href="#sec-schwifting" data-target="sec-schwifting">Schwifting</a>
+    <a href="#sec-umkreis" data-target="sec-umkreis">Umkreis</a>
+  </nav>
+<!-- LANDSBERG -->
+  <section class="town" id="sec-landsberg">
+    <div class="town-head">
+      <h2>Landsberg am Lech</h2>
+      <span class="tag">Kreisstadt</span>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">12.</div>
+        <div class="m">Juni</div>
+        <div class="range">bis 14. &amp; 18.–21.06.</div>
+      </div>
+      <div class="body">
+        <h3>Landsberger Wiesn 2026</h3>
+        <div class="meta">Waitzinger Wiese · ab 16:00 Uhr</div>
+        <p>„O'zapft is!" – das beliebte Volksfest findet an zwei Wochenenden statt: vom 12. bis 14. Juni und vom 18. bis 21. Juni, mit abwechslungsreichem Programm.</p>
+        <span class="cat">Volksfest · Brauchtum</span>
+        <div class="links">
+          <a class="btn" href="https://veranstaltungen.erlebe.bayern/landsberg-am-lech/" target="_blank" rel="noopener">Infos &amp; Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">12.</div>
+        <div class="m">Juni</div>
+        <div class="range">Ausstellung</div>
+      </div>
+      <div class="body">
+        <h3>„Die Kunst von Zhen Shan Ren"</h3>
+        <div class="meta">ab 10:30 Uhr · Landsberg am Lech</div>
+        <p>Internationale Ausstellung zum Verhältnis von Kunst und den Werten Wahrhaftigkeit, Güte, Nachsicht. Bewegend und inspirierend angelegt – bereits in über 900 Städten und 50 Ländern gezeigt (Veranstalter: Ars Honesta e.V.).</p>
+        <span class="cat">Ausstellung</span>
+        <div class="links">
+          <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">10.</div>
+        <div class="m">Juni</div>
+      </div>
+      <div class="body">
+        <h3>Buchmarkt bei OSIANDER</h3>
+        <div class="meta">Ludwigstr. 157 · Landsberg</div>
+        <p>Der Buchmarkt mit einer großen Vielfalt an Titeln – Stöbern und Entdecken im Buchhaus an der Ludwigstraße (seit dem Umzug auf 400 m²).</p>
+        <span class="cat">Literatur</span>
+        <div class="links">
+          <a class="btn" href="https://www.osiander.de/buchhandlung/5263" target="_blank" rel="noopener">OSIANDER Landsberg</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">Som</div>
+        <div class="m">2026</div>
+        <div class="range">Eröffnung</div>
+      </div>
+      <div class="body">
+        <h3>Neues Stadtmuseum öffnet</h3>
+        <div class="meta">Von-Helfenstein-Gasse · ehem. Jesuitenkolleg</div>
+        <p>Nach fünf Jahren Sanierung eröffnet im Sommer das komplett neu konzipierte Stadtmuseum mit interaktiver Dauerausstellung – Zeitreise von der Stadtgründung über den Salzhandel bis heute. Das Kultur-Highlight des Jahres.</p>
+        <span class="cat">Kunst · Museum</span>
+        <div class="links">
+          <a class="btn" href="https://www.museum-landsberg.de/" target="_blank" rel="noopener">Museum-Infos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">31.</div>
+        <div class="m">Juli</div>
+        <div class="range">bis 07.08.</div>
+      </div>
+      <div class="body">
+        <h3>lechART Akademie</h3>
+        <div class="meta">ein- &amp; mehrtägige Workshops · Anmeldung offen</div>
+        <p>Kunstinteressierte und Kreative können in verschiedenen Workshops und Seminaren schöpferisch tätig werden und sich ihren eigenen Kreativplan zusammenstellen.</p>
+        <span class="cat">Kunst · Workshop</span>
+        <div class="links">
+          <a class="btn" href="https://www.lechart.de/" target="_blank" rel="noopener">lechART</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">ab</div>
+        <div class="m">Sept</div>
+        <div class="range">VVK 28.07.</div>
+      </div>
+      <div class="body">
+        <h3>Kammermusik im Festsaal</h3>
+        <div class="meta">Historisches Rathaus · acht Ensembles</div>
+        <p>Gleich acht Ensembles sind ab September im Festsaal des Historischen Rathauses zu erleben – klassische Kammermusik im besonderen Ambiente. Vorverkauf startet am 28. Juli.</p>
+        <span class="cat">Musik · Klassik · Vorschau</span>
+        <div class="links">
+          <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">Spiel</div>
+        <div class="m">plan</div>
+      </div>
+      <div class="body">
+        <h3>Stadttheater Landsberg</h3>
+        <div class="meta">Schlossergasse · Schauspiel, Konzerte, Comedy · im Sommer Amphitreon</div>
+        <p>Das Bürgertheater von 1878 (375 Plätze) bespielt ganzjährig Schauspiel, Konzerte und Comedy; im Sommer kommt die Open-Air-Bühne Amphitreon dazu. Tickets meist über reservix/eventim. Aktueller Spielplan auf der Theaterseite.</p>
+        <span class="cat">Theater · Musik</span>
+        <div class="links">
+          <a class="btn" href="https://stadttheater-landsberg.de/programm-neu/" target="_blank" rel="noopener">Spielplan &amp; Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">19.</div>
+        <div class="m">Sept</div>
+        <div class="range">vormerken</div>
+      </div>
+      <div class="body">
+        <h3>26. Lange Kunstnacht</h3>
+        <div class="meta">Sa, 19.09. · 18–23 Uhr · Innenstadt</div>
+        <p>Vormerken für den Spätsommer: Die Altstadt wird für eine Nacht zur Galerie – Malerei, Skulptur, Fotografie, Musik und Performances. Eintritt frei, Anmeldungen ab sofort möglich.</p>
+        <span class="cat">Vorschau · Kunst</span>
+        <div class="links">
+          <a class="btn" href="https://www.lange-kunstnacht.de/" target="_blank" rel="noopener">Lange Kunstnacht</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÜHNE & KONZERTE LANDSBERG -->
+  <section class="town" id="sec-buehne">
+    <div class="umkreis-head">
+      <h2>Bühne &amp; Konzerte · Landsberg</h2>
+      <span class="tag">Monatsvorschau Juni</span>
+    </div>
+    <p class="med-intro">Klassik, Theater, Ballett und Jazz im Juni – die konkreten Termine im Stadttheater (Schlossergasse) und beim Orgelsommer. Tickets meist über reservix/eventim bzw. Abendkasse.</p>
+
+    <div class="agenda">
+      <div class="row">
+        <div class="dt">Do 11.<small>20:00</small></div>
+        <div class="ttl">Chronik der laufenden Entgleisungen<em>Stadttheater</em></div>
+        <div class="sp">Schauspiel</div>
+      </div>
+      <div class="row klassik">
+        <div class="dt">Sa 13.<small>11:15</small></div>
+        <div class="ttl">41. Internationaler Orgelsommer – Auftakt<em>Stadtpfarrkirche Mariä Himmelfahrt · dann samstags bis September</em></div>
+        <div class="sp">Klassik · Orgel</div>
+      </div>
+      <div class="row">
+        <div class="dt">So 14.<small>11:00</small></div>
+        <div class="ttl">Exhibition on Screen: Frida Kahlo (OmU)<em>Stadttheater · Filmforum</em></div>
+        <div class="sp">Film</div>
+      </div>
+      <div class="row">
+        <div class="dt">Di 16.<small>20:00</small></div>
+        <div class="ttl">Dinge, die ich sicher weiß<em>Stadttheater</em></div>
+        <div class="sp">Schauspiel</div>
+      </div>
+      <div class="row">
+        <div class="dt">19.–21.<small>Fr–So</small></div>
+        <div class="ttl">Cluedo – live dead on Stage<em>Stadttheater · Krimi-Komödie</em></div>
+        <div class="sp">Schauspiel</div>
+      </div>
+      <div class="row">
+        <div class="dt">27./28.<small>11 &amp; 14:30</small></div>
+        <div class="ttl">Schneewittchen und die sieben Zwerge<em>Stadttheater · Ballett, auch für Familien</em></div>
+        <div class="sp">Ballett</div>
+      </div>
+    </div>
+
+    <p class="note">Jazz- &amp; Konzert-Vorschau Juli im Stadttheater: 23.07. Rainer von Vielen · 25.07. The Moonband &amp; Peter Doran · 26.07. MicroOrganisms (Enders/Chicco/Rossy) · 30.07. FRIGG · 31.07. Bella Wakame &amp; Le Millipede.</p>
+    <div class="links" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="https://stadttheater-landsberg.de/programm-neu/" target="_blank" rel="noopener">Stadttheater · Spielplan</a>
+      <a class="btn" href="https://landsberger-orgelsommer.de/" target="_blank" rel="noopener">Orgelsommer</a>
+      <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+    </div>
+  </section>
+
+  <!-- GILCHING -->
+  <section class="town" id="sec-gilching">
+    <div class="town-head">
+      <h2>Gilching</h2>
+      <span class="tag">Fünfseenland</span>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">03.</div>
+        <div class="m">Juli</div>
+        <div class="range">Festauftakt</div>
+      </div>
+      <div class="body">
+        <h3>100 Jahre DJK Würmtal</h3>
+        <div class="meta">Einlass 17:30 · Beginn 18:00 Uhr</div>
+        <p>Festwochenende vom 3. bis 5. Juli zum 100-jährigen Jubiläum: Festauftakt mit der Cover-Rockband Reload &amp; Austria Project Pur, Live-Abend am Samstag, Festzug und Weißwurst-Frühschoppen am Sonntag.</p>
+        <span class="cat">Vereinsjubiläum · Live</span>
+        <div class="links">
+          <a class="btn" href="https://www.djk-wuermtal.de/de/unser-verein/100-jahre-djk/" target="_blank" rel="noopener">100-Jahre-Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">10.</div>
+        <div class="m">Juli</div>
+        <div class="range">bis 12.07.</div>
+      </div>
+      <div class="body">
+        <h3>Festa Italiana</h3>
+        <div class="meta">Marktplatz Gilching</div>
+        <p>Seit 1989 pflegt Gilching die Partnerschaft mit der toskanischen Stadt Cecina – gefeiert wird wieder am Marktplatz, mit Musik, Tanz und Kulinarik. Fr ab 16 Uhr, Sa ab 12 Uhr, So ab 11 Uhr. Mehr dazu in der Rubrik <a href="#sec-mediterran" style="color:var(--river)">Mediterran am Lech</a>.</p>
+        <span class="cat">Stadtfest · Partnerschaft</span>
+        <div class="links">
+          <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/sonderveranstaltungen/" target="_blank" rel="noopener">Infos Gilching</a>
+          <a class="btn" href="https://www.cecina-gilching.de/" target="_blank" rel="noopener">Cecina-Gilching</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">bis</div>
+        <div class="m">12. Jun</div>
+      </div>
+      <div class="body">
+        <h3>„Kontraste Verbindungen"</h3>
+        <div class="meta">Monika Jasmine &amp; Janine May · Kultur im Rathaus</div>
+        <p>Ausstellung bis 12. Juni 2026, eröffnet durch Ersten Bürgermeister Stefan Siegl.</p>
+        <span class="cat">Ausstellung</span>
+        <div class="links">
+          <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/" target="_blank" rel="noopener">Kultur im Rathaus</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">09.</div>
+        <div class="m">Okt</div>
+        <div class="range">bis 25.10.</div>
+      </div>
+      <div class="body">
+        <h3>Gilchinger Kunst- &amp; Kulturwoche</h3>
+        <div class="meta">12. Ausgabe · Motto „zusammen.WIRKEN" · 13 Spielorte</div>
+        <p>17 Tage, über 50 Veranstaltungen: Musik, Theater, Literatur, bildende Kunst, Film und Mitmach-Angebote von lokalen Akteuren. Zuletzt knapp 3.000 Besucher – das Kultur-Highlight des Gilchinger Jahres.</p>
+        <span class="cat">Festival · Kunst · Musik · Vorschau</span>
+        <div class="links">
+          <a class="btn" href="https://kulturwoche-gilching.de/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">Kultur</div>
+        <div class="m">Rathaus</div>
+      </div>
+      <div class="body">
+        <h3>Kultur im Rathaus</h3>
+        <div class="meta">Rathaussaal Gilching · Musik-Reihe &amp; Ausstellungen</div>
+        <p>Ganzjähriges Kulturprogramm im Rathaus: die Reihe „Musik im Rathaus" mit Konzerten (u.a. Jazz/Kammermusik) sowie wechselnde Ausstellungen im Foyer. Aktuelle Termine über die Gemeinde.</p>
+        <span class="cat">Musik · Ausstellung</span>
+        <div class="links">
+          <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">11.</div>
+        <div class="m">Okt</div>
+        <div class="range">vormerken</div>
+      </div>
+      <div class="body">
+        <h3>Traditioneller Marktsonntag</h3>
+        <div class="meta">Ortskern Gilching</div>
+        <p>Vorschau Herbst: Verkaufsstände, Kulinarik und Herbststimmung – fester Termin im Gilchinger Kalender.</p>
+        <span class="cat">Vorschau · Markt</span>
+        <div class="links">
+          <a class="btn" href="https://www.gilching.de/" target="_blank" rel="noopener">Gemeinde Gilching</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDITERRAN -->
+  <section class="town" id="sec-mediterran">
+    <div class="umkreis-head">
+      <h2>Mediterran am Lech</h2>
+      <span class="tag">Italianità · España · Cuisine</span>
+    </div>
+    <p class="med-intro">Südliches Flair vor der Haustür: Höhepunkt ist die <a href="#sec-gilching">Festa Italiana in Gilching</a> (10.–12. Juli) – drumherum gibt es italienisches Kino, spanischen Flamenco und französische Küche in erreichbarer Nähe. Hier alles gebündelt.</p>
+
+    <div class="ev med">
+      <div class="date">
+        <div class="d">13.</div>
+        <div class="m">Juni</div>
+      </div>
+      <div class="body">
+        <span class="med-badge">Italien · Wein</span>
+        <h3>Dolce Vita! Italienisches Weinfest</h3>
+        <div class="meta">Stadthalle Germering · ab 16:00 Uhr · Anmeldung erbeten</div>
+        <p>Der Partnerschaftsverein Cecina–Gilching lädt zum italienischen Weinfest – Weine, Spezialitäten und Dolce-Vita-Stimmung als Vorgeschmack auf die Festa Italiana im Juli.</p>
+        <span class="cat">Weinfest · Partnerschaft</span>
+        <div class="links">
+          <a class="btn" href="https://www.cecina-gilching.de/termin.php" target="_blank" rel="noopener">Cecina-Gilching · Termine</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev med">
+      <div class="date">
+        <div class="d">Kino</div>
+        <div class="m">Tour</div>
+      </div>
+      <div class="body">
+        <span class="med-badge">Italien · Film</span>
+        <h3>Cinema! Italia! – italienisches Kino</h3>
+        <div class="meta">Filmtour in 35 Städten · München &amp; Programmkinos</div>
+        <p>Seit 28 Jahren bringt die Festivaltour aktuelles italienisches Autorenkino in die deutschen Kinos – neue Filme renommierter Regisseure und Debüts im Original mit Untertiteln. Spielorte und Termine über die Festivalseite.</p>
+        <span class="cat">Filmreihe · Italien</span>
+        <div class="links">
+          <a class="btn" href="https://www.cinema-italia.net/" target="_blank" rel="noopener">cinema! italia!</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev med">
+      <div class="date">
+        <div class="d">ES</div>
+        <div class="m">flamenco</div>
+      </div>
+      <div class="body">
+        <span class="med-badge">Spanien · Tanz &amp; Klassik</span>
+        <h3>Flamenco &amp; spanische Kultur in München</h3>
+        <div class="meta">Instituto Cervantes · Flamenco-Bühnen · ~50 Min · A96</div>
+        <p>Spanische Musik und Tanz laufen über das Instituto Cervantes (Konzerte, oft bei freiem Eintritt) und die aktive Münchner Flamenco-Szene – von Tablao-Abenden bis zu Gastspielen wie „Art of Andalucia" im Max-Joseph-Saal. Einzeltermine über die Kalender.</p>
+        <span class="cat">Flamenco · Klassik · Spanien</span>
+        <div class="links">
+          <a class="btn" href="https://munich.cervantes.es/de/kultur_spanisch/unsere_veranstaltungen/naechste_kulturveranstaltungen_spanisch.htm" target="_blank" rel="noopener">Cervantes-Programm</a>
+          <a class="btn" href="https://www.in-muenchen.de/konzerte" target="_blank" rel="noopener">Konzert-Kalender</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev med">
+      <div class="date">
+        <div class="d">FR</div>
+        <div class="m">ES</div>
+      </div>
+      <div class="body">
+        <span class="med-badge">Frankreich · Spanien · Cuisine</span>
+        <h3>Mehr mediterrane Kultur &amp; Küche</h3>
+        <div class="meta">Institut français &amp; Cervantes · Tapas &amp; Bistro</div>
+        <p>Zur Vertiefung in den Tabs „Guide" und „Kultur": die Kulturinstitute in München, dazu Tapas-Bars in der Maxvorstadt und französische Bistros am Gärtnerplatz – ein ganzer FR/ES-Kulturtag lässt sich fußläufig planen.</p>
+        <span class="cat">Institute · Kulinarik · Vorschau</span>
+        <div class="links">
+          <a class="btn" href="https://www.institutfrancais.de/de/muenchen" target="_blank" rel="noopener">Institut français</a>
+          <a class="btn" href="https://munich.cervantes.es/de/" target="_blank" rel="noopener">Cervantes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHWIFTING -->
+  <section class="town" id="sec-schwifting">
+    <div class="town-head">
+      <h2>Schwifting</h2>
+      <span class="tag">VG Pürgen</span>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">—</div>
+        <div class="m">offen</div>
+      </div>
+      <div class="body">
+        <h3>Aktuell keine bestätigten Termine</h3>
+        <div class="meta">Gemeinde-Kalender: keine anstehenden Veranstaltungen gelistet</div>
+        <p>Für den Newsletter-Zeitraum sind im offiziellen Veranstaltungskalender der Gemeinde keine festen Termine eingetragen. Erfahrungsgemäß folgen im Jahresverlauf das Dorffest sowie das Lindenfest an der alten Marienlinde – Termine werden kurzfristig auf der Gemeinde-Website bekanntgegeben.</p>
+        <span class="cat">Hinweis · Wiederkehrend</span>
+        <p class="note">Tipp: Vieles aus Schwifting läuft über die umliegenden Orte – die Landsberger Wiesn ist nur wenige Minuten entfernt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UMKREIS -->
+  <section class="town" id="sec-umkreis">
+    <div class="umkreis-head">
+      <h2>Im Umkreis</h2>
+      <span class="tag">40 km um Landsberg</span>
+    </div>
+    <p class="umkreis-intro">Kuratierte Highlights aus der Region – größere Feste, Festivals und namhafte Reihen, die einen Ausflug wert sind.</p>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">10.</div>
+        <div class="m">Juli</div>
+        <div class="range">bis 26.07.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Geltendorf <span class="km">· ~15 km</span></span>
+        <h3>Kaltenberger Ritterturnier</h3>
+        <div class="meta">Schloss Kaltenberg · 3 Wochenenden · Gauklernacht 10.07.</div>
+        <p>Das größte Ritterturnier der Welt: Arena-Show mit Lanzenstechen, über 150 Marktstände, Live-Bühnen und Feuershow. Held der Story 2026 ist der junge Albrecht.</p>
+        <span class="cat">Mittelalterfestival</span>
+        <div class="links">
+          <a class="btn ticket" href="https://www.eventim.de/artist/kaltenberger-ritterturnier/" target="_blank" rel="noopener">Tickets (eventim)</a>
+          <a class="btn" href="https://www.ritterturnier.de/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">07.</div>
+        <div class="m">Juni</div>
+        <div class="range">bis 21.06.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Herrsching <span class="km">· ~30 km</span></span>
+        <h3>1250 Jahre Herrsching</h3>
+        <div class="meta">Zwei Festwochen am Ammersee</div>
+        <p>Herrsching feiert großes Jubiläum: zwei Wochen voller Musik, Kultur und Programm – von der Eröffnungsfeier mit Blaskapelle bis zu zahlreichen Veranstaltungen am See.</p>
+        <span class="cat">Stadtjubiläum · Fest</span>
+        <div class="links">
+          <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">13.</div>
+        <div class="m">Juni</div>
+        <div class="range">&amp; 14.06.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Feldafing <span class="km">· ~38 km</span></span>
+        <h3>Klassik 2.0 / Club</h3>
+        <div class="meta">Schloss Kempfenhausen &amp; Marstall am See</div>
+        <p>Zwei Tage, zwei Orte: vom intimen Kammermusik-Erlebnis im Rittersaal bis zur Open Disco mit Live-Band am See. Bewusst kontrastreiches Festival-Format.</p>
+        <span class="cat">Klassik · Festival</span>
+        <div class="links">
+          <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">30.</div>
+        <div class="m">Juli</div>
+        <div class="range">bis 03.08.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Dießen <span class="km">· ~20 km</span></span>
+        <h3>Festtage am See</h3>
+        <div class="meta">Dießen am Ammersee</div>
+        <p>Eines der größten klar datierten Feste am Ammersee 2026 – Sommerfest direkt am See, familienfreundlich und gut mit der Ammerseebahn erreichbar.</p>
+        <span class="cat">Seefest · Vorschau</span>
+        <div class="links">
+          <a class="btn" href="https://www.diessen.de/kultur-freizeit/veranstaltungen" target="_blank" rel="noopener">Infos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">2026</div>
+        <div class="m">Jubel</div>
+        <div class="range">Wiederöffn.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Bernried <span class="km">· ~40 km</span></span>
+        <h3>25 Jahre Buchheim Museum</h3>
+        <div class="meta">Museum der Phantasie · am Starnberger See</div>
+        <p>Kultureller Leuchtturm des Fünfseenlands: Zum 25-Jahre-Jubiläum läuft die Ausstellung „Aufruhr der Farben" (Schmidt-Rottluff &amp; die „Brücke"), ab 25.07. „Ringelnatz als Maler". Im Herbst eröffnet der Erweiterungsbau. Schiffsförmiger Behnisch-Bau direkt am Seeufer.</p>
+        <span class="cat">Museum · Expressionismus</span>
+        <div class="links">
+          <a class="btn" href="https://www.buchheimmuseum.de/" target="_blank" rel="noopener">Museum</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">08.</div>
+        <div class="m">Aug</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Bernried <span class="km">· ~40 km</span></span>
+        <h3>Lange Nacht der Kunst</h3>
+        <div class="meta">Buchheim Museum · ab 18 Uhr</div>
+        <p>Kinder-Workshop und Kreativkurs an der „MS Phantasie", Impuls-Führungen und um 20 Uhr ein Wandelkonzert mit Saxophon. Sommerabend zwischen Kunst, Park und See.</p>
+        <span class="cat">Kunst · Musik</span>
+        <div class="links">
+          <a class="btn" href="https://www.buchheimmuseum.de/aktuell/2026/25jahre" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">25.</div>
+        <div class="m">Juni</div>
+        <div class="range">bis 02.08.</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">Starnberg <span class="km">· ~38 km</span></span>
+        <h3>Kultursommer Starnberg</h3>
+        <div class="meta">Bucentaurpark &amp; Open-Air am See · Konzerte, Theater, Kunst</div>
+        <p>Seit sechs Jahren fester Teil der Starnberger Kulturlandschaft: Open-Air-Konzerte, Performances, Ausstellungen und Stadtführungen am Seeufer – farbenfroh und federleicht.</p>
+        <span class="cat">Festival · Musik · Kunst</span>
+        <div class="links">
+          <a class="btn" href="https://www.fuenfseenlandaktuell.de/kultur/kultursommer.html" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">20.</div>
+        <div class="m">Juni</div>
+        <div class="range">19:00 Uhr</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
+        <h3>Álvaro Soler · Tollwood</h3>
+        <div class="meta">Tollwood-Sommerfestival · Musik-Arena, Olympiapark Süd</div>
+        <p>Mediterraner Pop zum Sommeranfang: Álvaro Soler bringt seine größten Hits in die Musik-Arena. Teil des Tollwood-Sommerfestivals (19.06.–19.07.) – im selben Line-up auch Jovanotti (IT) und ZAZ (FR). Mehr Südeuropa-Pop im Tab „Kultur".</p>
+        <span class="cat">Pop · Mediterran · Festival</span>
+        <div class="links">
+          <a class="btn ticket" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
+          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/alvaro-soler/" target="_blank" rel="noopener">Tollwood</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">09.</div>
+        <div class="m">Juli</div>
+        <div class="range">19:00 Uhr</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
+        <h3>Jovanotti · Tollwood</h3>
+        <div class="meta">Tollwood-Sommerfestival · Musik-Arena · Tour „L'ARCA DI LORÉ"</div>
+        <p>Italienische Lebensfreude in der Musik-Arena: Jovanotti, einer der größten Popstars Italiens, mit seinem neuen Bühnenprojekt. Teil des Tollwood-Sommerfestivals.</p>
+        <span class="cat">Pop · Italien · Festival</span>
+        <div class="links">
+          <a class="btn ticket" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
+          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/jovanotti/" target="_blank" rel="noopener">Tollwood</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest">
+      <div class="date">
+        <div class="d">16.</div>
+        <div class="m">Juli</div>
+        <div class="range">ausverkauft</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
+        <h3>ZAZ · Tollwood</h3>
+        <div class="meta">Tollwood-Sommerfestival · Musik-Arena · 19:00 Uhr · Album-Tour „Sains et saufs"</div>
+        <p>Die französische Ausnahmestimme zwischen Chanson, Pop und Jazz. Das Konzert ist bereits ausverkauft – ggf. lohnt der Blick auf Resale-Plattformen oder die Warteliste.</p>
+        <span class="cat">Chanson · Frankreich · Festival</span>
+        <div class="links">
+          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/zaz-2-2/" target="_blank" rel="noopener">Tollwood</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">01.</div>
+        <div class="m">Dez</div>
+        <div class="range">vormerken</div>
+      </div>
+      <div class="body">
+        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
+        <h3>Klassik Radio · Die Nacht der Filmmusik</h3>
+        <div class="meta">Isarphilharmonie (Gasteig HP8) · 20:00 Uhr · Vorschau Dezember</div>
+        <p>Filmmusik-Gala mit dem Klassik Radio Pops Orchestra unter Pete Harrison – Soundtracks von Hans Zimmer, John Williams und Ennio Morricone. Weit im Voraus datiert, Tickets bereits im Verkauf. Mehr Konzert- &amp; Radiotipps im Tab „Kultur".</p>
+        <span class="cat">Klassik · Filmmusik · Vorschau</span>
+        <div class="links">
+          <a class="btn ticket" href="https://www.muenchenticket.de/event/klassik-radio-live-in-concert-25380/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
+          <a class="btn" href="https://www.klassikradio.de/live-in-concert/termine/muenchen-01-12-2026/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+    <footer>
+    <strong>Lechtal Kultur</strong> — kuratierter Lokal-Newsletter für Schwifting, Landsberg am Lech und Gilching.<br>
+    Stand: 11. Juni 2026. Alle Angaben ohne Gewähr – Termine, Zeiten und Orte bitte vor Besuch beim Veranstalter prüfen.
+    <div class="sources">
+      Quellen: erlebe.bayern / Bayern Tourismus · landsberg.de · kulturinlandsberg.de · lange-kunstnacht.de · osiander.de · regioactive.de · eventfinder.de · gilching.de &amp; events.gilching.de · kulturwoche-gilching.de · djk-wuermtal.de · cecina-gilching.de · cinema-italia.net · cervantes.es · institutfrancais.de · gemeinde-schwifting.de · Umkreis: ritterturnier.de / eventim · starnbergammersee.de · fuenfseenlandaktuell.de · diessen.de · buchheimmuseum.de · museum-landsberg.de · stadttheater-landsberg.de · landsberger-orgelsommer.de · klassikradio.de · muenchenticket.de · tollwood.de
+    </div>
+  </footer>
+  </div>
+
+  <div class="page" id="page-guide">
+<p class="intro">Der dauerhafte Begleiter zum Monats-Newsletter: ausgezeichnete Küche (Michelin, Falstaff &amp; Varta), Badeseen im Umland, Radtouren und Laufrunden ab Schwifting, Ausflüge für Jugendliche — und französisch-spanische Kultur in München. Entfernungen als Pkw-Fahrzeit für die Ausflugs- und Ladeplanung.</p>
+<div class="tabs" role="tablist">
+    <button class="tab active" data-panel="food" role="tab" id="tab-food" aria-controls="food" aria-selected="true" tabindex="0">🍽 Restaurants</button>
+    <button class="tab" data-panel="seen" role="tab" id="tab-seen" aria-controls="seen" aria-selected="false" tabindex="-1">🏊 Seen &amp; Baden</button>
+    <button class="tab" data-panel="rad" role="tab" id="tab-rad" aria-controls="rad" aria-selected="false" tabindex="-1">🚲 Radwege</button>
+    <button class="tab" data-panel="jog" role="tab" id="tab-jog" aria-controls="jog" aria-selected="false" tabindex="-1">🏃 Joggen</button>
+    <button class="tab" data-panel="jung" role="tab" id="tab-jung" aria-controls="jung" aria-selected="false" tabindex="-1">🎢 Jugend</button>
+    <button class="tab" data-panel="muc" role="tab" id="tab-muc" aria-controls="muc" aria-selected="false" tabindex="-1">🇫🇷🇪🇸🇮🇹 München</button>
+  </div>
+<!-- ============ RESTAURANTS ============ -->
+  <div class="panel active" id="food" role="tabpanel" aria-labelledby="tab-food" tabindex="0">
+    <p class="lead-note">Pro Haus sind alle Guide-Mitgliedschaften als Badges direkt an der Karte zusammengefasst – Michelin, Falstaff, Varta, Schlemmer Atlas, Gault&amp;Millau, Gusto &amp; Der Feinschmecker (Erläuterung im „Guide-Kompass" weiter unten). „Lokal-Top" = durchgängig hohe Gäste-Bewertungen, keine Sterne-Wertung. Entfernungen als ungefähre Pkw-Fahrzeit ab Schwifting (+ Luftlinie). Vor Besuch Öffnungszeiten und Reservierung prüfen.</p>
+
+    <!-- Ring 1: Direkt -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Vor der Haustür</h2>
+        <span class="dist">Landsberg · ~12 Min · 10 km</span>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Lech-Line</h3>
+          <span class="award">★ Michelin</span>
+          <span class="award fal">Falstaff 90</span>
+          <span class="award varta">Varta</span>
+          <span class="award fs">Feinschmecker 2,5</span>
+          <span class="award sa">Schlemmer Atlas 3,5</span>
+        </div>
+        <div class="meta">Bahnhofsplatz 1, Landsberg · €€€€ · Küchenchef Christian Sauer</div>
+        <p>Die Top-Adresse der Stadt – in allen großen Guides geführt: Michelin-Stern, 90 Falstaff-Punkte, im Varta-Führer aufgewertet (90–92), 2,5 Punkte bei Der Feinschmecker (2026) und 3,5 Kochlöffel im Schlemmer Atlas. Fine Dining im alten Bahnhof, à la carte „Gourmet Bistro", Fr/Sa wechselndes Menü, Cocktailbar.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/landsberg-am-lech_1299909/restaurant/lech-line" target="_blank" rel="noopener">Michelin</a>
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/lech-line" target="_blank" rel="noopener">Falstaff</a>
+          <a class="btn" href="https://www.feinschmecker.de/restaurant/de/landsberg-am-lech/lech-line-b1" target="_blank" rel="noopener">Feinschmecker</a>
+          <a class="btn" href="https://www.varta-guide.de/" target="_blank" rel="noopener">Varta</a>
+          <a class="btn" href="https://www.schlemmer-atlas.de/restaurants/deutschland/landsberg-am-lech/" target="_blank" rel="noopener">Schlemmer Atlas</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Hellmairs</h3>
+          <span class="award sa">Schlemmer Atlas 2</span>
+        </div>
+        <div class="meta">Landsberg am Lech · mediterrane Küche</div>
+        <p>Im Schlemmer Atlas mit 2 Kochlöffeln geführt – mediterrane Küche mitten in Landsberg und eine der besten gelisteten Adressen direkt in der Stadt (passt auch zur Rubrik <a href="#sec-mediterran" style="color:var(--river)">Mediterran</a>).</p>
+        <div class="links">
+          <a class="btn" href="https://www.schlemmer-atlas.de/restaurants/deutschland/landsberg-am-lech/" target="_blank" rel="noopener">Schlemmer Atlas</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Ristorante Domus Mea</h3>
+          <span class="award sa">Schlemmer Atlas 1,5</span>
+        </div>
+        <div class="meta">Landsberg am Lech · italienisch · ab 18 Uhr</div>
+        <p>Italiener in Landsberg, im Schlemmer Atlas mit 1,5 Kochlöffeln bewertet – solide mediterrane Alternative für den Abend in der Stadt.</p>
+        <div class="links">
+          <a class="btn" href="https://www.schlemmer-atlas.de/restaurants/deutschland/landsberg-am-lech/" target="_blank" rel="noopener">Schlemmer Atlas</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Teufelsküche</h3>
+          <span class="award local">Lokal-Top · Lage</span>
+        </div>
+        <div class="meta">Wildparkweg 2, Landsberg (Pitzling) · regional</div>
+        <p>Bayerisch-schwäbische Spezialitäten mit Fensterfront zum Lech, eigenes Wildbret. Beliebt für Außenplätze nach einem Spaziergang durch die Teufelsschlucht. Am Wochenende gut besucht.</p>
+        <div class="links">
+          <a class="btn" href="https://www.teufelskueche-landsberg.de/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regional & Slow Food -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Regional &amp; Slow Food</h2>
+        <span class="dist">Gut · Sauber · Fair</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:14px">Hier zählt Herkunft und Handwerk statt Sterne: Bib Gourmand (Michelins Auszeichnung für gute Küche zu fairem Preis) und Häuser mit eigener/regionaler Produktbasis. Hinweis zu „Slow Food" im engen Sinn unten.</p>
+
+      <div class="item">
+        <div class="top">
+          <h3>Seehaus</h3>
+          <span class="award bib">Michelin Bib</span>
+          <span class="award fal">Falstaff 85</span>
+          <span class="award gm">Gault&amp;Millau</span>
+          <span class="award gusto">Gusto</span>
+          <span class="award fs">Feinschmecker</span>
+          <span class="award slow">Slow-Food-Prinzip</span>
+        </div>
+        <div class="meta">Seeweg-Süd, Riederau/Dießen am Ammersee · ~30 Min · €€</div>
+        <p>Das Mehr-Guide-Haus der Region: Michelin Bib Gourmand, 85 Falstaff-Punkte sowie gelistet in Gault&amp;Millau, Gusto und Der Feinschmecker. Charmante Terrasse direkt am Ammersee, Fisch (Renke, Zander, Hecht) frisch aus dem See, Lamm und Wildkräuter aus der Nachbarschaft – gelebte regionale Herkunft, zwei vegetarische Hauptgerichte als Standard.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/diessen-am-ammersee/restaurant/seehaus" target="_blank" rel="noopener">Michelin</a>
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/seehaus-diessen" target="_blank" rel="noopener">Falstaff</a>
+          <a class="btn" href="https://www.gusto-online.de/restaurant-bayern-landsberg-diessen-am-ammersee-riederau-seehaus.html" target="_blank" rel="noopener">Gusto</a>
+          <a class="btn" href="https://www.feinschmecker.de/restaurant/de/diessen/seehaus-6a" target="_blank" rel="noopener">Feinschmecker</a>
+          <a class="btn" href="https://www.seehaus.de/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Zum Staudenwirt</h3>
+          <span class="award bib">Bib Gourmand</span>
+        </div>
+        <div class="meta">Finning · ~20 Min · €€ · regionale Küche</div>
+        <p>Bib-Gourmand-Wirtshaus im Landkreis (neu in der Auswahl) – gute, bodenständige Küche zu fairem Preis. Naheliegende Adresse für regionalen Genuss ohne Sterne-Aufwand.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/landsberg-am-lech_1299909/restaurants" target="_blank" rel="noopener">Michelin-Liste</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Die Post, Dießen</h3>
+          <span class="award local">Wirtshaus · Tradition</span>
+        </div>
+        <div class="meta">Dießen am Ammersee · ~30 Min · €€–€€€ · bayerisch-österreichisch</div>
+        <p>Traditionelles bayerisches Wirtshaus mit durchgehend sehr guten Gästebewertungen – solide Alternative zum Bib-Gourmand-Nachbarn, wenn es bodenständiger sein soll.</p>
+        <div class="links">
+          <a class="btn" href="https://www.bayregio-ll.de/tourismus/branche.php?a=gastronomie" target="_blank" rel="noopener">Gastro-Verzeichnis</a>
+        </div>
+      </div>
+
+      <p class="lead-note" style="margin:6px 0 0">Zu echtem „Slow Food": Die offiziell im <em>Slow Food Genussführer</em> geführten Betriebe stehen nur in der Print-/App-Ausgabe (4. Auflage; neue 2027/28 ab September 2026), nicht in einer durchsuchbaren Online-Liste. Konkrete zertifizierte Adressen für genau diese Region lassen sich daher nicht ohne den Führer gesichert benennen – das Seehaus erfüllt die Kriterien inhaltlich, ist aber über Bib Gourmand, nicht über das Slow-Food-Siegel gelistet.</p>
+    </section>
+
+    <!-- Ring 2: Fünfseenland / Umkreis -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Im Umkreis</h2>
+        <span class="dist">Fünfseenland · ~25–35 Min · 20–40 km</span>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Michelin-Häuser Finning &amp; Andechs</h3>
+          <span class="award">★ Michelin-Auswahl</span>
+        </div>
+        <div class="meta">Finning (€€, regional) · Andechs (€€€, modern)</div>
+        <p>Im näheren Umkreis von Landsberg führt der Guide Michelin zwei weitere Häuser: ein regionales in Finning und ein modernes in Andechs – schöne Ziele für einen Ausflug ins Fünfseenland.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/landsberg-am-lech_1299909/restaurants" target="_blank" rel="noopener">Michelin-Liste</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ring 3: Tagesausflug -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Tagesausflug wert</h2>
+        <span class="dist">Augsburg · ~35 Min · 40 km</span>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>AUGUST</h3>
+          <span class="award">★★ 2 Michelin-Sterne</span>
+        </div>
+        <div class="meta">Augsburg · €€€€ · Kreativ</div>
+        <p>Das gastronomische Aushängeschild Augsburgs und das höchstdekorierte Haus in fahrbarer Nähe. Spitzenküche auf 2-Sterne-Niveau – für den besonderen Anlass.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/augsburg/restaurant/august495065" target="_blank" rel="noopener">Michelin</a>
+        </div>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Alte Liebe &amp; Nose &amp; Belly</h3>
+          <span class="award">★ je 1 Stern</span>
+        </div>
+        <div class="meta">Augsburg · Küche voller Finesse</div>
+        <p>Zwei 1-Stern-Adressen in Augsburg: die Alte Liebe als etablierter Klassiker, Nose &amp; Belly als jüngerer Sterne-Zugang (seit Michelin 2025). Beide solide Tagesausflug-Ziele.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/augsburg/restaurants" target="_blank" rel="noopener">Augsburg bei Michelin</a>
+        </div>
+      </div>
+
+      <div class="item local">
+        <div class="top">
+          <h3>Weiter draußen: Chiemgau &amp; Berchtesgaden</h3>
+          <span class="award local">Sterne-Spitze · ~1:15 h · 90 km</span>
+        </div>
+        <div class="meta">u.a. Grassau ES:SENZ (★★★), Berchtesgaden PUR (★★)</div>
+        <p>Für die ganz große Küche reicht der 100-km-Radius nach Osten: Das ES:SENZ in Grassau zählt zu den wenigen 3-Sterne-Häusern Deutschlands. Eher für geplante Anlässe als spontan. (Richtung Allgäu siehe eigene Rubrik unten.)</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/article/michelin-guide-ceremony/alle-sternerestaurants---guide-michelin-deutschland-2025" target="_blank" rel="noopener">Alle Sterne DE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weitere Guides: Falstaff, Varta, Schlemmer Atlas, Gault&Millau -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Guide-Kompass &amp; Ammersee</h2>
+        <span class="dist">welche Guides — und Häuser am See</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:10px"><strong>Guide-Kompass:</strong> Bei allen Häusern oben &amp; unten zeigen die Badges die <strong>belegten Mitgliedschaften</strong> – also in welchen Guides ein Restaurant geführt wird. Neben Michelin sind das <strong>Falstaff</strong> (100-Punkte-Skala, ab ~90 Spitze), der <strong>Varta-Führer</strong> (Diamanten &amp; „Varta-Tipp"), der <strong>Schlemmer Atlas</strong> (Kochlöffel) sowie <strong>Gault&amp;Millau</strong> (Hauben), <strong>Gusto</strong> (Pfannen) und <strong>Der Feinschmecker</strong> (Punkte). Spitzenreiter der Region in gleich fünf Guides: das Lech-Line (siehe „Vor der Haustür").</p>
+      <div class="links" style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="https://www.gaultmillau.de/" target="_blank" rel="noopener">Gault&amp;Millau</a>
+        <a class="btn" href="https://www.gusto-online.de/" target="_blank" rel="noopener">Gusto</a>
+        <a class="btn" href="https://www.feinschmecker.de/restaurant" target="_blank" rel="noopener">Der Feinschmecker</a>
+        <a class="btn" href="https://www.schlemmer-atlas.de/" target="_blank" rel="noopener">Schlemmer Atlas</a>
+        <a class="btn" href="https://www.falstaff.com/de/" target="_blank" rel="noopener">Falstaff</a>
+        <a class="btn" href="https://www.varta-guide.de/" target="_blank" rel="noopener">Varta</a>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Chalet am Kiental</h3>
+          <span class="award fal">Falstaff 85</span>
+          <span class="award reg">Romantik Restaurants</span>
+        </div>
+        <div class="meta">Herrsching am Ammersee · ~30 Min · Landhaus &amp; International</div>
+        <p>Authentische Landhausküche mit internationalen Klassikern und frischem Ammersee-Fisch. 85 Falstaff-Punkte und Teil der Romantik-Restaurants-Kooperation – ein schönes Ziel am Ostufer.</p>
+        <div class="links">
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/chalet-am-kiental-herrsching-am-ammersee" target="_blank" rel="noopener">Falstaff</a>
+          <a class="btn" href="https://www.romantikrestaurants.com/kueche-der-region/restaurant-chalet-am-kiental-herrsching-am-ammersee" target="_blank" rel="noopener">Romantik</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Am Ammersee: Seehaus, Steg 32 &amp; Seefelder Hof</h3>
+          <span class="award fal">Falstaff-Auswahl</span>
+        </div>
+        <div class="meta">Dießen &amp; Herrsching · ~30 Min · Seeküche</div>
+        <p>Weitere Falstaff-gelistete Häuser direkt am Wasser: das <strong>Seehaus</strong> in Dießen (85 Pkt., auch Bib Gourmand, siehe oben), <strong>Steg 32</strong> in Herrsching und der <strong>Seefelder Hof</strong> in Dießen – Fisch und Terrasse mit Seeblick.</p>
+        <div class="links">
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/seehaus-diessen" target="_blank" rel="noopener">Seehaus</a>
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/steg-32-herrsching-am-ammersee" target="_blank" rel="noopener">Steg 32</a>
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/seefelder-hof-diessen" target="_blank" rel="noopener">Seefelder Hof</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regionale Führer: Fünfseenland & Oberbayern-Schwaben -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Regional · Fünfseenland &amp; Oberbayern-Schwaben</h2>
+        <span class="dist">Wirtshäuser &amp; Seeküche</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:14px">Jenseits der Sterne-Guides: regionale Auszeichnungen und Verzeichnisse für bodenständige Wirtshäuser und Seerestaurants direkt vor der Haustür.</p>
+
+      <div class="item">
+        <div class="top">
+          <h3>Bayerische Heimatwirtschaften</h3>
+          <span class="award reg">Heimat Bayern · DEHOGA</span>
+        </div>
+        <div class="meta">Qualitätssiegel · Oberbayern &amp; Schwaben</div>
+        <p>Vom Heimatministerium und DEHOGA Bayern ausgezeichnete „Heimatwirtschaften" – typische, regional verwurzelte Wirtshäuser. Über die Karte lassen sich ausgezeichnete Häuser in Oberbayern und Schwaben rund um Landsberg filtern.</p>
+        <div class="links">
+          <a class="btn" href="https://www.heimat.bayern/erleben/heimatwirtschaften/" target="_blank" rel="noopener">Heimatwirtschaften</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Fünfseenland-Kulinarik</h3>
+          <span class="award local">Regionale Verzeichnisse</span>
+        </div>
+        <div class="meta">Starnberger See · Ammersee · Wörthsee &amp; Co.</div>
+        <p>Die Tourismusportale des Fünfseenlands listen Gasthäuser und Seerestaurants nach Ort und Küche – von der Seerenke „Müllerin" bis zum Biergarten mit Alpenblick (u.a. Schreyegg, Stohrerhof). Gut zum Stöbern für spontane Ausflüge.</p>
+        <div class="links">
+          <a class="btn" href="https://www.fuenfseenland.de/kulinarisch/restaurants-bars/" target="_blank" rel="noopener">fuenfseenland.de</a>
+          <a class="btn" href="https://ammerseelech.de/ammersee-restaurants.html" target="_blank" rel="noopener">Ammersee-Lech</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Richtung Allgäu -->
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Richtung Allgäu</h2>
+        <span class="dist">~40 Min – 2 h · nach Fahrzeit</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:14px">Nach Südwesten reicht die Genusskarte bis ins Allgäu – von der Kneipp-Kurstadt am Rand bis zur Sterne-Spitze in den Bergen. Mit zunehmender Entfernung eher Kurztrip als Spontanbesuch.</p>
+
+      <div class="item">
+        <div class="top">
+          <h3>Bad Wörishofen · Allgäu-Auftakt</h3>
+          <span class="award fal">Falstaff-Auswahl</span>
+        </div>
+        <div class="meta">Kneipp-Kurstadt · ~40 Min · gut mit Skyline Park kombinierbar</div>
+        <p>Am Allgäu-Rand: gehobene Hotelküche, u.a. <strong>Calla</strong> im Steigenberger „Der Sonnenhof" und das <strong>Fontenay</strong> im Kurhotel Fontenay (beide Falstaff-gelistet) – idealer Genuss-Stopp beim Familienausflug.</p>
+        <div class="links">
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/calla-im-hotel-steigenberger-bad-woerishofen" target="_blank" rel="noopener">Calla</a>
+          <a class="btn" href="https://www.falstaff.com/de/restaurants/fontenay-im-kurhotel-fontenay-bad-woerishofen" target="_blank" rel="noopener">Fontenay</a>
+        </div>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>PAVO · Burghotel Falkenstein</h3>
+          <span class="award">★ 1 Michelin-Stern</span>
+        </div>
+        <div class="meta">Pfronten · ~1:10 h · Deutschlands höchstgelegenes Burghotel</div>
+        <p>Die nächstgelegene Allgäuer Sterneadresse Richtung Füssen und Königsschlösser – Ein-Stern-Küche mit Aussicht unterhalb der Falkenstein-Ruine. Schön mit einem Schlösser-Tag zu verbinden.</p>
+        <div class="links">
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/pfronten/restaurants" target="_blank" rel="noopener">Michelin</a>
+        </div>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Sterne-Spitze: Oberstdorf &amp; Ofterschwang</h3>
+          <span class="award">★ drei Häuser</span>
+        </div>
+        <div class="meta">Oberallgäu · ~1:45 h · für geplante Anlässe / Kurzurlaub</div>
+        <p>Im Oberallgäu ballen sich gleich drei Sternehäuser: <strong>Das Maximilians</strong> und das <strong>Ess Atelier Strauss</strong> in Oberstdorf sowie die <strong>Silberdistel</strong> in der Sonnenalp Ofterschwang – Spitzenküche zwischen den Bergen.</p>
+        <div class="links">
+          <a class="btn" href="https://www.das-maxi.de/" target="_blank" rel="noopener">Das Maximilians</a>
+          <a class="btn" href="https://www.sonnenalp.de/gourmetrestaurant-silberdistel" target="_blank" rel="noopener">Silberdistel</a>
+          <a class="btn" href="https://guide.michelin.com/de/de/bayern/oberstdorf/restaurants" target="_blank" rel="noopener">Michelin Oberstdorf</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Allgäu Genussregion</h3>
+          <span class="award local">Übersicht</span>
+        </div>
+        <div class="meta">regionale Küche · Bergkäse · Kässpatzen</div>
+        <p>Über die offizielle Allgäu-Seite lassen sich Sternerestaurants, Gasthöfe und regionale Spezialitäten für die ganze Region abrufen – praktisch für die Planung eines Genuss-Wochenendes.</p>
+        <div class="links">
+          <a class="btn" href="https://www.allgaeu.de/essen-trinken" target="_blank" rel="noopener">allgaeu.de</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SEEN & BADEN ============ -->
+  <div class="panel" id="seen" role="tabpanel" aria-labelledby="tab-seen" tabindex="0">
+    <p class="lead-note">Badeseen im Umland, sortiert nach Pkw-Fahrzeit ab Schwifting. Tipp: Für Familien EU-erfasste, von der Wasserwacht/DLRG überwachte Gewässer bevorzugen — dort wird die Wasserqualität regelmäßig geprüft. Nach Starkregen kann sie ufernah kurzzeitig schwanken.</p>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Schnell erreichbar</h2>
+        <span class="dist">~15–25 Min</span>
+      </div>
+
+      <div class="item">
+        <h3>Kleine Badeseen im Landkreis</h3>
+        <div class="meta">Irsinger See · Bingstetter See · Frankenhofner See (Rieden/Wiedergeltingen-Ecke)</div>
+        <p>Ruhige, schnell erreichbare Badegewässer im Landkreis – ideal für die spontane Abkühlung ohne Trubel. Kleiner und weniger überlaufen als die großen Fünfseen.</p>
+        <div class="links">
+          <a class="btn" href="https://www.seen.de/86899-landsberg-am-lech/umgebung/" target="_blank" rel="noopener">Seen-Übersicht</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Engelsrieder See</h3>
+        <div class="meta">Gemeinde Rott · Landkreis Landsberg</div>
+        <p>Kleiner Badesee direkt im Landkreis – naheliegende Option für einen kurzen Badenachmittag.</p>
+        <div class="links">
+          <a class="btn" href="https://www.seen.de/86899-landsberg-am-lech/umgebung/" target="_blank" rel="noopener">Info</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Fünfseenland</h2>
+        <span class="dist">~25–40 Min</span>
+      </div>
+
+      <div class="item fest">
+        <div class="top">
+          <h3>Ammersee</h3>
+          <span class="award local">drittgrößter See Bayerns</span>
+        </div>
+        <div class="meta">Westufer (Dießen, Utting, Schondorf) am nächsten · Wasserqualität sehr gut</div>
+        <p>Der große Klassiker, vom Westufer aus am schnellsten erreichbar. Strandbäder, ruhige Badestellen und Wassersport (Segeln, SUP, Kajak). Gut mit der Ammerseebahn kombinierbar.</p>
+        <div class="links">
+          <a class="btn" href="https://www.ammersoul.com/blogs/seen/baden-im-ammersee" target="_blank" rel="noopener">Badestellen Ammersee</a>
+        </div>
+      </div>
+
+      <div class="item fest">
+        <div class="top">
+          <h3>Wörthsee</h3>
+          <span class="award local">klarstes Wasser der Region</span>
+        </div>
+        <div class="meta">Steinebach/Walchstadt · sehr gute Wasserqualität · familienfreundlich</div>
+        <p>Gilt als der klarste See im Fünfseenland: Strandbad, kostenfreie Badestellen, flache Einstiege und Stege, Kiosk und Biergarten in der Nähe. Kurze Wege, entspannte Atmosphäre — ideal für Familien.</p>
+        <div class="links">
+          <a class="btn" href="https://www.ammersoul.com/blogs/seen/baden-am-woerthsee" target="_blank" rel="noopener">Baden am Wörthsee</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Pilsensee</h3>
+        <div class="meta">Seefeld · max. 17 m tief · baden, angeln, surfen, segeln</div>
+        <p>Kleiner und meist ruhiger als Ammersee und Wörthsee, mit guten Badestellen. Solide Alternative, wenn die großen Seen am Wochenende voll sind.</p>
+        <div class="links">
+          <a class="btn" href="https://www.seen.de/82229-seefeld/umgebung/" target="_blank" rel="noopener">Info Pilsensee</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Starnberger &amp; Weßlinger See</h3>
+        <div class="meta">die weiteren zwei der „Fünf Seen"</div>
+        <p>Starnberger See als großes Wassersport-Revier, der kleine Weßlinger See als ruhiges, schnell aufgeheiztes Badegewässer. Beide etwas weiter östlich, aber im Tagesausflug-Radius.</p>
+        <div class="links">
+          <a class="btn" href="https://www.ammersoul.com/blogs/seen/fuenfseenland-seen-im-vergleich" target="_blank" rel="noopener">5-Seen-Vergleich</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel" id="rad" role="tabpanel" aria-labelledby="tab-rad" tabindex="0">
+    <p class="lead-note">Alle Touren mit Startbezug zu Schwifting bzw. dem direkten Umkreis. Distanzen und Höhenmeter sind Richtwerte aus den Tourenportalen.</p>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Direkt ab Schwifting</h2>
+        <span class="dist">Start am Rathaus</span>
+      </div>
+
+      <div class="item">
+        <h3>Schwifting → Westernschondorf</h3>
+        <div class="meta">Klassiker mit Einkehr</div>
+        <p>Start am Rathaus (unter einem Dach mit dem Dorfwirt), gemütliche Tour Richtung Ammersee-Westufer. Schöner Einstieg ins Fünfseenland.</p>
+        <div class="links">
+          <a class="btn" href="https://www.bayregio.de/radtouren/" target="_blank" rel="noopener">Beschreibung</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Kleine Schwifting-Runde</h3>
+        <div class="stats"><span>📏 ~11 km</span><span>📈 flach</span><span>🌳 Natur pur</span></div>
+        <p>Kurze, ruhige Runde durch Landschaft und Natur rund um den Ort – ideal für eine schnelle Feierabend-Tour ohne Anfahrt.</p>
+        <div class="links">
+          <a class="btn" href="https://www.bayregio-ll.de/tourismus/radtouren.htm" target="_blank" rel="noopener">Übersicht</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Ammersee-Höhenradweg – Runde von Reisch</h3>
+        <div class="stats"><span>📏 37,6 km</span><span>📈 290 hm</span><span>⏱ ~2:20 h</span><span>⭐ 4,9</span></div>
+        <p>Mittelschwere Schotter-Waldrunde im direkten Schwifting-Umkreis, top bewertet auf komoot. Gute Grundkondition empfohlen.</p>
+        <div class="links">
+          <a class="btn" href="https://www.komoot.com/de-de/guide/58666/radtouren-rund-um-schwifting" target="_blank" rel="noopener">komoot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Halbtags &amp; Genuss</h2>
+        <span class="dist">Tourlänge ~20–50 km</span>
+      </div>
+
+      <div class="item fest">
+        <h3>Ammersee-Umrundung</h3>
+        <div class="stats"><span>📏 ~45 km</span><span>📈 flach–wellig</span><span>🚲 Asphalt/Schotter</span></div>
+        <p>Herrsching – Fischen – Dießen – Schondorf – Eching – Stegen: die klassische Seerunde. Gut machbar als Tagestour, viele Einkehrmöglichkeiten am Ufer.</p>
+        <div class="links">
+          <a class="btn" href="https://www.bayregio-ll.de/tourismus/radtouren.htm" target="_blank" rel="noopener">Routeninfo</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Amper-Lech-Radweg</h3>
+        <div class="meta">Fürstenfeldbruck ↔ Landsberg · überregional beschildert</div>
+        <p>Beschilderte Fernroute auf verkehrsarmen Straßen über Ackerland und kleine Dörfer. Lässt sich ab Schwifting bequem antreten – flach und familientauglich.</p>
+        <div class="links">
+          <a class="btn" href="https://www.ammersee-region.de/detail/id=672a18907c479551d5ac7748" target="_blank" rel="noopener">Streckeninfo</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Leeder – Vilgertshofen – Dienhausen</h3>
+        <div class="stats"><span>📏 39 km</span><span>📈 leicht hügelig</span></div>
+        <p>Tour entlang des Lechs im Landkreis, abwechslungsreich durch leicht hügeliges Gebiet. Schöne Halbtagestour mit Lech-Bezug.</p>
+        <div class="links">
+          <a class="btn" href="https://www.bayregio.de/radtouren/" target="_blank" rel="noopener">Beschreibung</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Großer Bogen</h2>
+        <span class="dist">Anfahrt mit Auto/Bahn</span>
+      </div>
+
+      <div class="item fest">
+        <h3>Lechradweg</h3>
+        <div class="meta">Allgäu → Landsberg → Pfaffenwinkel · Etappenroute</div>
+        <p>Der durchgängige Lech-Fernradweg. Etappe Landsberg → Lechbruck führt durch den „reifen Lech" und den Pfaffenwinkel – als Tagesetappe oder Mehrtagestour planbar. Highlight für ambitionierte Touren.</p>
+        <div class="links">
+          <a class="btn" href="https://www.allgaeu.de/draussen/rad/lechradweg" target="_blank" rel="noopener">Lechradweg</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ JOGGEN ============ -->
+  <div class="panel" id="jog" role="tabpanel" aria-labelledby="tab-jog" tabindex="0">
+    <p class="lead-note">Laufrunden ab/um Schwifting und dem direkten Lechtal-Umkreis. Belag und Höhenprofil aus den Tourenportalen – Distanzen je nach gewählter Variante anpassbar.</p>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Direkt ab/um Schwifting</h2>
+        <span class="dist">Feierabend-Runden</span>
+      </div>
+
+      <div class="item">
+        <h3>Lechauen-Runde (Scheuring/Kaufering)</h3>
+        <div class="stats"><span>📏 ~11 km</span><span>📈 50 hm</span><span>⏱ ~1:10 h</span></div>
+        <p>Lechstaustufe 18 → Kaufering: flussnahe Laufrunde im südlichen Lechtal, gut befestigt und schattig. Der nächstgelegene Klassiker im komoot-Netz um Schwifting.</p>
+        <div class="links">
+          <a class="btn" href="https://www.komoot.com/de-de/guide/84173/laufstrecken-rund-um-scheuring" target="_blank" rel="noopener">komoot Scheuring</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Landkreis-Laufstrecken-Sammlung</h3>
+        <div class="meta">komoot Guide · kuratierte Top-10</div>
+        <p>Über das komoot-Guide für den Landkreis lassen sich Runden nach Distanz, Belag und Höhenprofil filtern – von leicht bis schwer. Praktisch, um die Feierabendrunde zu variieren.</p>
+        <div class="links">
+          <a class="btn" href="https://www.komoot.com/de-de/guide/84161/laufstrecken-rund-um-landkreis-landsberg-am-lech" target="_blank" rel="noopener">Strecken-Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Mit kurzer Anfahrt</h2>
+        <span class="dist">~10–25 Min ab Schwifting</span>
+      </div>
+
+      <div class="item">
+        <h3>Leeder – Fischereilehrpfad-Runde</h3>
+        <div class="meta">verträumte Jogging-/Wanderrunde</div>
+        <p>Vorbei an Weihern und durch Wälder über Wiesen, inkl. Fischereilehrpfad durch den Ort Leeder. Ruhige, naturnahe Runde für entspanntes Tempo.</p>
+        <div class="links">
+          <a class="btn" href="https://outdooractive.com/de/laufstrecken/landsberg-am-lech/laufen-in-landsberg-am-lech/1436607" target="_blank" rel="noopener">outdooractive</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3>Waldrunde ab Denklingen</h3>
+        <div class="meta">große Waldgebiete · wegegebunden</div>
+        <p>Zeigt die Ausdehnung der dortigen Waldgebiete – herrliches Laufen, ohne die Wege verlassen zu müssen. Für längere, ruhige Einheiten im Grünen.</p>
+        <div class="links">
+          <a class="btn" href="https://www.komoot.com/de-de/guide/84161/laufstrecken-rund-um-landkreis-landsberg-am-lech" target="_blank" rel="noopener">komoot-Strecke</a>
+        </div>
+      </div>
+
+      <div class="item fest">
+        <h3>Ammersee-Höhen-Walk (Dießen)</h3>
+        <div class="meta">aussichtsreiche Rundtour</div>
+        <p>Von Dießen über Bierdorf zurück, auf die Höhen über dem Ammersee und am Ufer entlang. Lohnt für Aussicht – auch als zügige Wander-/Lauf-Kombi.</p>
+        <div class="links">
+          <a class="btn" href="https://outdooractive.com/de/laufstrecken/landsberg-am-lech/laufen-in-landsberg-am-lech/1436607" target="_blank" rel="noopener">outdooractive</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ JUGEND & FAMILIE ============ -->
+  <div class="panel" id="jung" role="tabpanel" aria-labelledby="tab-jung" tabindex="0">
+    <p class="lead-note">Ausflüge und Action für Jugendliche (ca. 12–14) und die ganze Familie – sortiert nach Pkw-Fahrzeit ab Schwifting. Bei Freizeitparks und Hochseilgarten vorab Saison/Öffnung und Online-Buchung prüfen.</p>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Action &amp; draußen</h2>
+        <span class="dist">~30–40 Min</span>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Allgäu Skyline Park</h3>
+          <span class="award">Größter Freizeitpark Bayerns</span>
+        </div>
+        <div class="meta">Bad Wörishofen · ~40 Min · Saison 21.03.–Oktober 2026</div>
+        <p>Über 60 Attraktionen: das Sky Wheel (höchste Überkopf-Achterbahn Europas), der Allgäuflieger (welthöchstes Flugkarussell, 150-m-Turm), Wildwasserbahn und Wasserrutschen-Spaßbad – das große Adrenalin-Ziel der Region. Eröffnung 28.03., Pre-Opening 21./22.03.</p>
+        <div class="stats"><span>🎢 60+ Fahrgeschäfte</span><span>📅 Apr–Okt</span></div>
+        <div class="links">
+          <a class="btn" href="https://www.bad-woerishofen.de/poi/allgaeu-skyline-park" target="_blank" rel="noopener">Park-Infos</a>
+          <a class="btn" href="https://www.abenteuer-freizeitpark.de/preise-und-oeffnungszeiten-skyline-park" target="_blank" rel="noopener">Preise &amp; Zeiten</a>
+        </div>
+      </div>
+
+      <div class="item fest">
+        <div class="top">
+          <h3>Hochseilgarten Ammersee</h3>
+          <span class="award local">ab 12 J. ohne Begleitung</span>
+        </div>
+        <div class="meta">Utting am Ammersee · ~30 Min · 3-Sterne-Anlage</div>
+        <p>Klettern im Piraten­schiff: Jugendliche ab 12 dürfen in Zweier-/Dreier-Teams ohne Erwachsene bis Ebene 5 und auf 13 m in die Mastkörbe. Verschiedene Schwierigkeitsgrade, professionelle Betreuung. Extra: Mondscheinklettern (1×/Monat samstags bis 24 Uhr) und Afterwork-Klettern freitags.</p>
+        <div class="links">
+          <a class="btn" href="https://www.hochseilgarten-ammersee.de/" target="_blank" rel="noopener">Klettern &amp; Buchung</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Bei Regen &amp; indoor</h2>
+        <span class="dist">Landsberg · ~12 Min</span>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Lasertag, Bowling &amp; Indoor</h3>
+          <span class="award local">Schlechtwetter-Programm</span>
+        </div>
+        <div class="meta">Landsberg am Lech · Laserzone (420 m²) + 4 Bowlingbahnen</div>
+        <p>Futuristische Lasertag-Arena mit Schwarzlicht und Sound-Installationen, dazu vier Bowlingbahnen (Platz für bis zu 70 Personen) – ideal für Geburtstage und Regentage. Weitere Indoor-Optionen (Trampolin, Escape-Room) in der Umgebung über das Freizeit-Verzeichnis.</p>
+        <div class="links">
+          <a class="btn" href="https://www.laserzone.de/lasertag-sonderpreis-fuer-bewohner-von-landsberg-am-lech/" target="_blank" rel="noopener">Laserzone</a>
+          <a class="btn" href="https://freizeitinsider.de/lotse/indoor-aktivitaeten/plz-86899/" target="_blank" rel="noopener">Indoor-Übersicht</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Schon im Heft</h2>
+        <span class="dist">Baden · Rad · Spektakel</span>
+      </div>
+
+      <div class="item">
+        <h3>Badeseen, Radtouren &amp; Ritterturnier</h3>
+        <div class="meta">Querverweise innerhalb des Hubs</div>
+        <p>Für Teenager ebenfalls top: die klaren Badeseen (Wörthsee, Ammersee – Tab „Seen &amp; Baden"), Radrunden ab Schwifting (Tab „Radwege") und als Sommer-Spektakel das <strong>Kaltenberger Ritterturnier</strong> mit Arena-Show, Gauklernacht und Feuershow (im Tab „Aktuelles").</p>
+        <div class="links">
+          <a class="btn" href="https://www.ritterturnier.de/" target="_blank" rel="noopener">Ritterturnier</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ MÜNCHEN FR/ES ============ -->
+  <div class="panel" id="muc" role="tabpanel" aria-labelledby="tab-muc" tabindex="0">
+    <p class="lead-note">Französische, spanische und italienische Kultur in München — feste Anlaufstellen (Institute, Küche), die sich nicht ändern. Aktuelle Einzeltermine dieser Häuser laufen über deren Programmseiten. Fahrzeit ab Schwifting ~50 Min (A96), je nach Ziel und Verkehr.</p>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Kulturinstitute</h2>
+        <span class="dist">~50 Min · A96</span>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Institut français München</h3>
+          <span class="award">🇫🇷 Frankreich</span>
+        </div>
+        <div class="meta">Kaulbachstr. 13, Maxvorstadt · seit 1954 im Palais Seyssel d'Aix</div>
+        <p>Das französische Kulturinstitut nahe Universität und Englischem Garten: Lesungen, Konzerte, Ausstellungen und Konferenzen zu aktuellen Kulturtrends und deutsch-französischen Themen. Mediathek mit über 28.000 Medien, dazu Sprachkurse und DELF-/DALF-Zertifikate.</p>
+        <div class="links">
+          <a class="btn" href="https://www.institutfrancais.de/de/muenchen" target="_blank" rel="noopener">Programm &amp; Infos</a>
+        </div>
+      </div>
+
+      <div class="item star">
+        <div class="top">
+          <h3>Instituto Cervantes München</h3>
+          <span class="award">🇪🇸 Spanien</span>
+        </div>
+        <div class="meta">Alfons-Goppel-Str. 7 (Residenz, Odeonsplatz) · im Herzen der Innenstadt</div>
+        <p>Das spanische Pendant zum Goethe-Institut: jährliches Kulturprogramm zu Literatur, Musik, Film, Kunst und Theater der gesamten spanischsprachigen Welt — viele Veranstaltungen bei freiem Eintritt. Bibliothek mit ~30.000 Medien, dazu Spanischkurse (A1–C1) und DELE-Prüfungen.</p>
+        <div class="links">
+          <a class="btn" href="https://munich.cervantes.es/de/kultur_spanisch/unsere_veranstaltungen/naechste_kulturveranstaltungen_spanisch.htm" target="_blank" rel="noopener">Kulturprogramm</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring">
+      <div class="ring-head">
+        <h2>Küche &amp; Genuss</h2>
+        <span class="dist">Tapas &amp; Bistro</span>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Spanisch: Schwerpunkt Maxvorstadt</h3>
+          <span class="award local">🇪🇸 Tapas</span>
+        </div>
+        <div class="meta">Maxvorstadt &amp; Schwabing-West = höchste Dichte guter Tapas-Adressen</div>
+        <p>Rund um Universität und Amalienstraße liegen die meisten authentischen Tapas-Bars (u.a. an Amalienstr. und Tengstr.). Für traditionelle Küche gilt das Centro Español (Daiserstr., Sendling) als ältestes spanisches Restaurant Münchens.</p>
+        <div class="links">
+          <a class="btn" href="https://www.werkenntdenbesten.de/tapas/muenchen" target="_blank" rel="noopener">Tapas-Ranking</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Französisch: ausgezeichnete Häuser</h3>
+          <span class="award gm">★ Michelin · Gault&amp;Millau</span>
+        </div>
+        <div class="meta">Altstadt · Maxvorstadt · Glockenbach</div>
+        <p>Statt Massentipps die Prämierten: <strong>Les Deux</strong> (Altstadt · ★ Michelin + 3 Hauben Gault&amp;Millau, modern-französisch, Küche Nathalie Leblond) und das <strong>Sparkling Bistro</strong> (Maxvorstadt · ★ Michelin + 3 Hauben). Bodenständiger die <strong>Brasserie Colette</strong> (Konzept Tim Raue, Gault&amp;Millau-gelistet). Gut mit einem Institut-français-Besuch zu verbinden.</p>
+        <div class="links">
+          <a class="btn" href="https://lesdeux-muc.de/restaurant" target="_blank" rel="noopener">Les Deux</a>
+          <a class="btn" href="https://brasseriecolette.de/" target="_blank" rel="noopener">Brasserie Colette</a>
+          <a class="btn" href="https://www.schlemmer-atlas.de/restaurants/deutschland/muenchen/franzoesische-kueche/" target="_blank" rel="noopener">Schlemmer Atlas</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <h3>Italienisch: Acquarello</h3>
+          <span class="award gm">Gault&amp;Millau · 50 Top Italy</span>
+        </div>
+        <div class="meta">Bogenhausen · €€€€ · „Cucina del Sole" (Mario Gamba)</div>
+        <p>Münchens renommiertester Italiener: 25 Jahre lang Michelin-besternt (bis 2025), heute 2 Hauben im Gault&amp;Millau und 2026 als Nr. 10 der „50 Top Italy" bestes italienisches Restaurant Deutschlands. Für den besonderen Abend – bodenständiger sind die vielen Trattorien der Stadt.</p>
+        <div class="links">
+          <a class="btn" href="https://www.acquarello.com/" target="_blank" rel="noopener">Acquarello</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="lead-note" style="margin-top:18px;margin-bottom:0">Idee für einen FR/ES/IT-Kulturtag: Vormittags Ausstellung/Mediathek im Institut, nachmittags durch die Maxvorstadt, abends Tapas, Bistro oder Trattoria — alles fußläufig im selben Stadtteil-Cluster.</p>
+  </div>
+
+  
+    <footer>
+    <strong>Lechtal Regional-Guide</strong> — Evergreen-Begleiter zum Monats-Newsletter. Restaurants, Radwege und Laufstrecken ab Schwifting bis ~100 km.<br>
+    Stand: 11. Juni 2026. Restaurant-Auszeichnungen nach Guide Michelin Deutschland 2025. Alle Angaben ohne Gewähr – Öffnungszeiten, Streckenführung und Befahrbarkeit vor Antritt prüfen.
+    <div class="sources">
+      Quellen: guide.michelin.com · falstaff.com · varta-guide.de · schlemmer-atlas.de · gaultmillau.de · gusto-online.de · feinschmecker.de · heimat.bayern · fuenfseenland.de · romantikrestaurants.com · acquarello.com · lesdeux-muc.de · brasseriecolette.de · allgaeu.de · das-maxi.de · sonnenalp.de · slowfood.de · seehaus.de · teufelskueche-landsberg.de · komoot.com · outdooractive.com · bayregio.de &amp; bayregio-ll.de · ammersee-region.de · allgaeu.de · seen.de · ammersoul.com · bad-woerishofen.de · abenteuer-freizeitpark.de · hochseilgarten-ammersee.de · laserzone.de · institutfrancais.de · cervantes.es
+    </div>
+  </footer>
+  </div>
+
+  <div class="page" id="page-kultur">
+    <p class="intro">Die dauerhaften Kulturorte der Region – Bühnen, Konzertreihen und Museen, die das ganze Jahr über bespielt werden. Ergänzend zu den datierten Terminen unter „Aktuelles". Sortiert nach Pkw-Fahrzeit ab Schwifting, bis hinein nach München und Augsburg.</p>
+
+    <p class="lead-note" style="margin-bottom:14px">Tipp: Aktuelle Spielpläne und Ausstellungen wechseln laufend – die Links führen direkt zu den Programmseiten der Häuser. Die großen Häuser in München/Augsburg lohnen einen geplanten Abend.</p>
+
+    <nav class="jumpnav" aria-label="Schnellnavigation Kultur">
+      <span class="lbl">Springe zu</span>
+      <a href="#k-landsberg" data-target="k-landsberg">Landsberg</a>
+      <a href="#k-fuenfseen" data-target="k-fuenfseen">Fünfseenland</a>
+      <a href="#k-augsburg" data-target="k-augsburg">Augsburg</a>
+      <a href="#k-muenchen" data-target="k-muenchen">München</a>
+      <a href="#k-musik" data-target="k-musik">Musik</a>
+      <a href="#k-radio" data-target="k-radio">★ Radio</a>
+    </nav>
+
+    <!-- Ring 1: Landsberg -->
+    <section class="ring" id="k-landsberg">
+      <div class="ring-head">
+        <h2>Landsberg am Lech</h2>
+        <span class="dist">~12 Min · 10 km</span>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Stadttheater Landsberg</h3><span class="award local">Bühne seit 1878</span></div>
+        <div class="meta">Schlossergasse · 375 Plätze · im Sommer Open-Air „Amphitreon"</div>
+        <p>Eines der ältesten Bürgertheater Bayerns: ganzjährig Schauspiel, Konzerte, Comedy und Filmreihen im Jugendstil-Saal. Tickets meist über reservix/eventim.</p>
+        <div class="links"><a class="btn" href="https://stadttheater-landsberg.de/programm-neu/" target="_blank" rel="noopener">Spielplan</a></div>
+      </div>
+
+      <div class="item star">
+        <div class="top"><h3>Neues Stadtmuseum</h3><span class="award">Eröffnung Sommer 2026</span></div>
+        <div class="meta">Von-Helfenstein-Gasse · ehem. Jesuitenkolleg</div>
+        <p>Nach fünf Jahren Sanierung neu konzipiert: interaktive Dauerausstellung zur Stadt- und Regionalgeschichte vom Salzhandel bis heute. Das frische Kunst-/Geschichtshaus der Stadt.</p>
+        <div class="links"><a class="btn" href="https://www.museum-landsberg.de/" target="_blank" rel="noopener">Museum</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Herkomer Museum &amp; Mutterturm</h3><span class="award local">Historismus</span></div>
+        <div class="meta">dem Maler Hubert von Herkomer gewidmet</div>
+        <p>Künstlerbiografie des Porträtmalers und Auto-Rallye-Pioniers Herkomer; der Mutterturm mit originaler Ausstattung ist ein Denkmal des Historismus im Landkreis.</p>
+        <div class="links"><a class="btn" href="https://www.landsberg.de/tourismus/kunst-kultur/museen-galerien/" target="_blank" rel="noopener">Museen &amp; Galerien</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Kammermusik im Rathausfestsaal</h3><span class="award local">Konzertreihe</span></div>
+        <div class="meta">Historisches Rathaus · Saison ab September</div>
+        <p>Klassische Kammermusik im historischen Festsaal, dazu Jazz, Literatur und bildende Kunst über die Plattform „Kultur in Landsberg".</p>
+        <div class="links"><a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kulturprogramm</a></div>
+      </div>
+    </section>
+
+    <!-- Ring 2: Gilching / Fünfseenland -->
+    <section class="ring" id="k-fuenfseen">
+      <div class="ring-head">
+        <h2>Gilching &amp; Fünfseenland</h2>
+        <span class="dist">~25–40 Min · 20–40 km</span>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Kultur im Rathaus Gilching</h3><span class="award local">Musik &amp; Ausstellung</span></div>
+        <div class="meta">Rathaussaal · Reihe „Musik im Rathaus" + Foyer-Ausstellungen</div>
+        <p>Ganzjähriges Programm der Gemeinde: Konzerte (Jazz/Kammermusik) im Rathaussaal und wechselnde Ausstellungen im Foyer.</p>
+        <div class="links"><a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/" target="_blank" rel="noopener">Programm</a></div>
+      </div>
+
+      <div class="item fest">
+        <div class="top"><h3>Gilchinger Kunst- &amp; Kulturwoche</h3><span class="award">jährlich · Oktober</span></div>
+        <div class="meta">13 Spielorte · 50+ Veranstaltungen · Motto wechselnd</div>
+        <p>Das größte Kulturereignis Gilchings: 17 Tage Musik, Theater, Literatur, bildende Kunst und Film, getragen von lokalen Akteuren – zuletzt knapp 3.000 Besucher.</p>
+        <div class="links"><a class="btn" href="https://kulturwoche-gilching.de/" target="_blank" rel="noopener">Festival</a></div>
+      </div>
+
+      <div class="item star">
+        <div class="top"><h3>Buchheim Museum der Phantasie</h3><span class="award">Kunst-Leuchtturm</span></div>
+        <div class="meta">Bernried am Starnberger See · ~40 Min</div>
+        <p>Der schiffsförmige Behnisch-Bau am Seeufer beherbergt eine herausragende Expressionisten-Sammlung („Brücke"). 2026: 25-Jahre-Jubiläum, Sonderausstellungen und Erweiterungsbau im Herbst.</p>
+        <div class="links"><a class="btn" href="https://www.buchheimmuseum.de/" target="_blank" rel="noopener">Museum</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Kloster Andechs</h3><span class="award local">Klosterkirche · Konzerte</span></div>
+        <div class="meta">„Heiliger Berg" über dem Ammersee</div>
+        <p>Barocke Wallfahrtskirche mit Carl-Orff-Grab, Konzerten und natürlich Brauerei-Gastronomie – Kultur und Ausflug in einem.</p>
+        <div class="links"><a class="btn" href="https://www.museenlandschaft-expressionismus.de/museen/buchheim-museum-de_de" target="_blank" rel="noopener">MuSeenLandschaft</a></div>
+      </div>
+    </section>
+
+    <!-- Ring 3: Augsburg -->
+    <section class="ring" id="k-augsburg">
+      <div class="ring-head">
+        <h2>Augsburg</h2>
+        <span class="dist">~35 Min · 40 km</span>
+      </div>
+
+      <div class="item star">
+        <div class="top"><h3>Staatstheater Augsburg</h3><span class="award">Mehrsparten</span></div>
+        <div class="meta">Oper, Schauspiel, Ballett, Konzert</div>
+        <p>Großes Mehrspartenhaus mit eigenem Orchester – die nächstgelegene Bühne für Oper und Ballett. Während der Sanierung des Großen Hauses an Ausweichspielstätten.</p>
+        <div class="links"><a class="btn" href="https://staatstheater-augsburg.de/" target="_blank" rel="noopener">Spielplan</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Kulturhaus Abraxas</h3><span class="award local">Jazz · Theater · Kunst</span></div>
+        <div class="meta">Sommestraße · 150-Plätze-Theater + Ausstellungshalle</div>
+        <p>Städtisches Kulturzentrum mit Schwerpunkt Jazz, dazu Theater, Ausstellungen und Ateliers – die lebendige freie Szene Augsburgs.</p>
+        <div class="links"><a class="btn" href="https://kulturhaus-abraxas.de/" target="_blank" rel="noopener">Programm</a></div>
+      </div>
+    </section>
+
+    <!-- Ring 4: München -->
+    <section class="ring" id="k-muenchen">
+      <div class="ring-head">
+        <h2>München · große Häuser</h2>
+        <span class="dist">~50 Min · A96</span>
+      </div>
+
+      <div class="item star">
+        <div class="top"><h3>Nationaltheater &amp; Bayerische Staatsoper</h3><span class="award">Weltklasse-Oper</span></div>
+        <div class="meta">Max-Joseph-Platz · Oper, Ballett, Konzert</div>
+        <p>Eines der bedeutendsten Opernhäuser der Welt mit Bayerischem Staatsorchester und Staatsballett. Für den großen Abend.</p>
+        <div class="links"><a class="btn" href="https://www.staatsoper.de/" target="_blank" rel="noopener">Spielplan</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Staatstheater am Gärtnerplatz</h3><span class="award local">Operette · Musical</span></div>
+        <div class="meta">Gärtnerplatz · leichtere Muse</div>
+        <p>Münchens Haus für Operette, Musical und Spieloper – charmant und zugänglicher als die große Oper.</p>
+        <div class="links"><a class="btn" href="https://www.gaertnerplatztheater.de/" target="_blank" rel="noopener">Spielplan</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Münchner Kammerspiele</h3><span class="award local">Sprechtheater</span></div>
+        <div class="meta">Maximilianstraße · zeitgenössisch</div>
+        <p>Eine der führenden Sprechbühnen Deutschlands, bekannt für mutige, zeitgenössische Inszenierungen.</p>
+        <div class="links"><a class="btn" href="https://www.muenchner-kammerspiele.de/" target="_blank" rel="noopener">Spielplan</a></div>
+      </div>
+
+      <div class="item star">
+        <div class="top"><h3>Kunstareal Maxvorstadt</h3><span class="award">16 Museen</span></div>
+        <div class="meta">Pinakotheken · Brandhorst · Lenbachhaus · Glyptothek</div>
+        <p>Eines der dichtesten Museumsviertel Europas: Alte/Neue Pinakothek &amp; Pinakothek der Moderne, Museum Brandhorst, Lenbachhaus (weltgrößte Sammlung „Blauer Reiter") und Glyptothek – alles fußläufig.</p>
+        <div class="links">
+          <a class="btn" href="https://www.lenbachhaus.de/" target="_blank" rel="noopener">Lenbachhaus</a>
+          <a class="btn" href="https://www.pinakothek.de/" target="_blank" rel="noopener">Pinakotheken</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Gasteig / Isarphilharmonie</h3><span class="award local">Konzerte</span></div>
+        <div class="meta">Konzertsaal der Münchner Philharmoniker</div>
+        <p>Großes Kulturzentrum mit Philharmonie (derzeit in der Isarphilharmonie/Gasteig HP8), dazu Stadtbibliothek und Volkshochschule.</p>
+        <div class="links"><a class="btn" href="https://www.gasteig.de/" target="_blank" rel="noopener">Programm</a></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>FR/ES-Kultur in München</h3><span class="award local">Institute</span></div>
+        <div class="meta">Institut français (Kaulbachstr.) · Instituto Cervantes (Residenz)</div>
+        <p>Französische und spanische Kultur fest verankert: Lesungen, Konzerte, Filme und Ausstellungen. Details mit Küche-Tipps im Guide-Tab „München".</p>
+        <div class="links">
+          <a class="btn" href="https://www.institutfrancais.de/de/muenchen" target="_blank" rel="noopener">Institut français</a>
+          <a class="btn" href="https://munich.cervantes.es/de/" target="_blank" rel="noopener">Cervantes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Musik nach Sprachraum -->
+    <section class="ring" id="k-musik">
+      <div class="ring-head">
+        <h2>München · Musik nach Sprachraum</h2>
+        <span class="dist">Pop · ES · FR · IT · RU</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:14px">Feste Anlaufstellen für Konzerte aus dem spanischen, französischen, italienischen und russischen Kulturraum – von Pop bis Klassik. Einzeltermine wechseln, die Links führen zu Programm bzw. Ticketkassen.</p>
+
+      <div class="item">
+        <div class="top"><h3>🇮🇹🇪🇸🇫🇷 Pop &amp; Charts</h3><span class="award local">Konzerte &amp; Festivals</span></div>
+        <div class="meta">Tollwood · Olympiahalle · Zenith · München Ticket</div>
+        <p>Südeuropäischer Pop tourt regelmäßig durch München – Schwerpunkt ist das <strong>Tollwood-Sommerfestival</strong> (19.06.–19.07.2026, Olympiapark Süd) mit <strong>Álvaro Soler</strong> (ES · 20.06.), <strong>Jovanotti</strong> (IT · 09.07.) und <strong>ZAZ</strong> (FR · 16.07., ausverkauft). Große Hallenshows kommen dazu – <strong>Eros Ramazzotti</strong> (IT) gastierte zuletzt im Februar 2026 in der Olympiahalle. Aktuelle Einzeltermine über München Ticket/Eventim.</p>
+        <div class="links">
+          <a class="btn" href="https://www.tollwood.de/veranstaltungsort/musik-arena/" target="_blank" rel="noopener">Tollwood Musik-Arena</a>
+          <a class="btn" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">München Ticket</a>
+          <a class="btn" href="https://www.eventim.de/city/muenchen-11/" target="_blank" rel="noopener">Eventim München</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>🇪🇸 Spanisch · Flamenco &amp; iberische Klassik</h3><span class="award local">Konzerte &amp; Tanz</span></div>
+        <div class="meta">Instituto Cervantes · Flamenco-Ensembles · Klassik-Reihen</div>
+        <p>Spanische Musik läuft über das Instituto Cervantes (Konzertprogramm), die aktive Münchner Flamenco-Szene (Live-Ensembles, Festivals wie Karen Lugo) und Klassik-Reihen mit Spanien-Schwerpunkt (z.B. „Europa-Reihe", spanische Gitarre). Tapas-Lokal Olé Madrid für Flamenco-Abende.</p>
+        <div class="links">
+          <a class="btn" href="https://munich.cervantes.es/de/kultur_spanisch/unsere_veranstaltungen/naechste_kulturveranstaltungen_spanisch.htm" target="_blank" rel="noopener">Cervantes-Konzerte</a>
+          <a class="btn" href="https://www.in-muenchen.de/konzerte" target="_blank" rel="noopener">Konzert-Kalender</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>🇫🇷 Französisch · Chanson &amp; Jazz</h3><span class="award local">Konzerte</span></div>
+        <div class="meta">Institut français (Gartenkonzerte) · Chanson/Jazz-Reihen</div>
+        <p>Das Institut français veranstaltet eigene Konzerte (u.a. der musikalische Sommeranfang im Garten mit Jazz, Indie-Pop, Chanson). Größere frankophone Acts (z.B. ZAZ) gastieren über Tollwood und die großen Bühnen. Chanson/Jazz auch über Café-Voyage-artige Trios in der Stadt.</p>
+        <div class="links">
+          <a class="btn" href="https://www.institutfrancais.de/de/muenchen" target="_blank" rel="noopener">Institut français</a>
+          <a class="btn" href="https://www.in-muenchen.de/konzerte" target="_blank" rel="noopener">Konzert-Kalender</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>🇷🇺 Russisch · Klassik, Chor &amp; Ballett</h3><span class="award local">Verein &amp; Ticketkasse</span></div>
+        <div class="meta">MIR e.V. (Schellingstr.) · Tolstoi-Bibliothek · München Ticket</div>
+        <p>Zentrum russischer Kultur MIR e.V. organisiert literarisch-musikalische Abende, Konzerte und Vorträge (zweisprachig); die Tolstoi-Bibliothek ergänzt das Kulturprogramm. Gastspiele (Chöre wie der Moskauer Kathedralchor, Ballett „Nussknacker") laufen über München Ticket und spezialisierte Kassen.</p>
+        <div class="links">
+          <a class="btn" href="https://www.mir-ev.de/veranstaltungen" target="_blank" rel="noopener">MIR e.V.</a>
+          <a class="btn" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">München Ticket</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radio & Konzert-Tipps -->
+    <section class="ring" id="k-radio">
+      <div class="ring-head">
+        <h2>Radio-Tipps &amp; Konzert-Highlights</h2>
+        <span class="dist">Klassik Radio · TOP FM</span>
+      </div>
+
+      <p class="lead-note" style="margin-bottom:14px">Zwei laufende Quellen für Veranstaltungstipps: das überregionale <strong>Klassik Radio</strong> mit eigener Konzertreihe und der Oberbayern-Sender <strong>TOP FM</strong> mit Veranstaltungskalender fürs Sendegebiet rund um Landsberg.</p>
+
+      <div class="item star">
+        <div class="top"><h3>Klassik Radio Live in Concert</h3><span class="award">Di 01.12. · Isarphilharmonie</span></div>
+        <div class="meta">„Die Nacht der Filmmusik" · München, Gasteig HP8 · 20:00 Uhr</div>
+        <p>Filmmusik-Gala mit dem Klassik Radio Pops Orchestra unter Pete Harrison – Soundtracks von Hans Zimmer, John Williams und Ennio Morricone. Teil der Deutschland-Tour, in München in der Isarphilharmonie.</p>
+        <div class="links">
+          <a class="btn" href="https://www.klassikradio.de/live-in-concert/termine/muenchen-01-12-2026/" target="_blank" rel="noopener">Klassik Radio · Termin</a>
+          <a class="btn" href="https://www.muenchenticket.de/event/klassik-radio-live-in-concert-25380/" target="_blank" rel="noopener">München Ticket</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>TOP FM · Veranstaltungstipps</h3><span class="award local">Regional · 106,4</span></div>
+        <div class="meta">Sendegebiet: Landsberg, Starnberg, Fürstenfeldbruck, München &amp; Umland</div>
+        <p>Der Oberbayern-Sender TOP FM pflegt einen eigenen Veranstaltungskalender mit Konzert-, Markt- und Kulturtipps für die ganze Region – gute laufende Ergänzung zu den datierten Terminen im Tab „Aktuelles".</p>
+        <p class="lead-note" style="margin:6px 0 0">So findest du Einzeltermine: im Kalender nach Region (z.B. Landkreis Landsberg), Datum oder Kategorie filtern – jeder Eintrag hat eine eigene Detailseite mit Ort &amp; Uhrzeit.</p>
+        <div class="links">
+          <a class="btn" href="https://topfm.imsueden.de/veranstaltungen/" target="_blank" rel="noopener">TOP FM · Veranstaltungen</a>
+          <a class="btn" href="https://www.top-fm.de/" target="_blank" rel="noopener">Sender</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Lechtal · Kultur</strong> — Dauerübersicht der Kulturhäuser von Landsberg bis München &amp; Augsburg (~100 km). Spielpläne und Ausstellungen wechseln laufend; Termine über die verlinkten Programmseiten.<br>
+      Stand: 11. Juni 2026. Alle Angaben ohne Gewähr.
+      <div class="sources">Quellen: stadttheater-landsberg.de · museum-landsberg.de · kulturinlandsberg.de · gilching.de · kulturwoche-gilching.de · buchheimmuseum.de · staatstheater-augsburg.de · staatsoper.de · gaertnerplatztheater.de · muenchner-kammerspiele.de · lenbachhaus.de · pinakothek.de · gasteig.de · cervantes.es · institutfrancais.de · mir-ev.de · muenchenticket.de · in-muenchen.de · klassikradio.de · top-fm.de · tollwood.de · olympiapark.de · eventim.de</div>
+    </footer>
+
+  </div>
+
+</div>
+
+<button class="totop" id="totop" aria-label="Nach oben">↑</button>
+
+<script>
+  (function(){
+    var pageBtns=[].slice.call(document.querySelectorAll('.pagenav button'));
+    var pages=[].slice.call(document.querySelectorAll('.page'));
+    function showPage(id){
+      pageBtns.forEach(function(b){b.classList.toggle('active',b.dataset.page===id);});
+      pages.forEach(function(p){p.classList.toggle('active',p.id===id);});
+      window.scrollTo({top:0,behavior:'auto'}); onScroll();
+    }
+    pageBtns.forEach(function(b){b.addEventListener('click',function(){showPage(b.dataset.page);});});
+
+    var tabs=[].slice.call(document.querySelectorAll('#page-guide .tab'));
+    function activateTab(tab,focus){
+      tabs.forEach(function(t){var on=t===tab;t.classList.toggle('active',on);
+        t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+      document.querySelectorAll('#page-guide .panel').forEach(function(p){
+        p.classList.toggle('active',p.id===tab.dataset.panel);});
+      if(focus)tab.focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click',function(){activateTab(tab);if(window.scrollY>10)window.scrollTo({top:0,behavior:'smooth'});});
+      tab.addEventListener('keydown',function(e){var n=null;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown')n=tabs[(i+1)%tabs.length];
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];
+        else if(e.key==='Home')n=tabs[0];else if(e.key==='End')n=tabs[tabs.length-1];
+        if(n){e.preventDefault();activateTab(n,true);}});
+    });
+
+    var totop=document.getElementById('totop');
+    function updateJump(nav){
+      if(!nav)return;
+      var links=[].slice.call(nav.querySelectorAll('a'));
+      var pos=window.scrollY+120,cur=null;
+      links.forEach(function(a){var s=document.getElementById(a.dataset.target);if(s&&s.offsetTop<=pos)cur=a.dataset.target;});
+      links.forEach(function(a){a.classList.toggle('active',a.dataset.target===cur);});
+    }
+    function onScroll(){
+      var active=document.querySelector('.page.active');
+      if(active)updateJump(active.querySelector('.jumpnav'));
+      if(totop)totop.classList.toggle('show',window.scrollY>600);
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    if(totop)totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    onScroll();
+  })();
+</script>
+</body>
+</html>
