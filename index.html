@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lechtal · Aktuelles · Guide · Kultur</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 
   :root{
-    --ink:#1b1a17;
-    --paper:#f3efe4;
-    --card:#fbf9f2;
-    --river:#2f5d62;
-    --river-deep:#1f3f43;
-    --ochre:#c0682a;
-    --line:#d8d1bf;
-    --muted:#6b6557;
+    --ink:#16243F;        /* Tiefes Marine für Text */
+    --paper:#ffffff;
+    --card:#F6F7F9;
+    --river:#1C2D4F;      /* Marine — Primärfarbe */
+    --river-deep:#11203C;
+    --ochre:#E22632;      /* Rot — Akzent/CTA */
+    --line:#E2E6ED;
+    --muted:#5A6478;
+    --gold:#C99A2E;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -23,359 +24,359 @@
     background:var(--paper);
     color:var(--ink);
     font-family:'Inter',sans-serif;
-    line-height:1.55;
-    padding:24px 16px 60px;
+    line-height:1.6;
+    padding:0 16px 60px;
   }
-  .sheet{max-width:760px;margin:0 auto}
+  .sheet{max-width:840px;margin:0 auto}
 
-  /* Masthead */
+  /* Masthead / Hero mit Foto (Lechwehr Landsberg) */
   .mast{
-    border-bottom:3px double var(--ink);
-    padding-bottom:14px;
-    margin-bottom:6px;
+    position:relative;
+    margin:0 calc(50% - 50vw) 0;
+    padding:88px max(16px,calc(50vw - 420px)) 42px;
+    background:
+      linear-gradient(180deg,rgba(17,32,60,.42) 0%,rgba(17,32,60,.62) 55%,rgba(17,32,60,.88) 100%),
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Landsberg_am_Lech_Lechwehr_963.jpg/1920px-Landsberg_am_Lech_Lechwehr_963.jpg') center 38%/cover no-repeat;
   }
   .mast .kicker{
-    font-family:'Inter';font-size:11px;letter-spacing:.32em;
-    text-transform:uppercase;color:var(--ochre);font-weight:600;
+    font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.28em;
+    text-transform:uppercase;color:#FF8A92;font-weight:700;
   }
   .mast h1{
-    font-family:'Fraunces';font-weight:900;font-size:clamp(40px,9vw,72px);
-    line-height:.95;letter-spacing:-.02em;margin:6px 0 4px;
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(52px,11vw,96px);
+    line-height:.92;letter-spacing:-.03em;margin:10px 0 0;color:#fff;
+    text-transform:uppercase;text-shadow:0 2px 24px rgba(17,32,60,.5);
+  }
+  .mast h1::after{
+    content:"";display:block;width:72px;height:7px;background:var(--ochre);margin-top:18px;
   }
   .mast .sub{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    font-size:12.5px;color:var(--muted);font-weight:500;
-    border-top:1px solid var(--line);padding-top:8px;margin-top:8px;
+    font-size:13px;color:rgba(255,255,255,.78);font-weight:500;
+    padding-top:14px;margin-top:16px;border-top:1px solid rgba(255,255,255,.25);
+  }
+  @media (max-width:480px){
+    .mast{padding-top:54px;padding-bottom:30px}
   }
 
+  /* Sektions-Bannerfotos */
+  .secimg{
+    height:176px;background-size:cover;background-position:center;
+    margin:0 0 16px;border-bottom:4px solid var(--ochre);
+  }
+  @media (max-width:480px){.secimg{height:118px}}
+
   .lede{
-    font-family:'Fraunces';font-size:18px;font-weight:400;font-style:italic;
-    color:var(--river-deep);margin:20px 0 30px;line-height:1.5;
+    font-family:'Inter',sans-serif;font-size:16.5px;font-weight:400;
+    color:var(--muted);margin:24px 0 32px;line-height:1.6;max-width:62ch;
   }
 
   /* Section header */
-  .town{margin:0 0 34px}
+  .town{margin:0 0 44px}
   .town-head{
     display:flex;align-items:baseline;gap:12px;
-    border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:16px;
+    border-bottom:3px solid var(--river);padding-bottom:8px;margin-bottom:18px;
   }
   .town-head h2{
-    font-family:'Fraunces';font-weight:600;font-size:27px;letter-spacing:-.01em;
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--river);
   }
   .town-head .tag{
     font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--muted);font-weight:600;margin-left:auto;
+    color:var(--ochre);font-weight:700;margin-left:auto;
   }
 
   /* Event card */
   .ev{
-    display:grid;grid-template-columns:84px 1fr;gap:16px;
-    background:var(--card);border:1px solid var(--line);
-    border-left:4px solid var(--river);
-    padding:14px 16px;margin-bottom:12px;border-radius:2px;
+    display:grid;grid-template-columns:88px 1fr;gap:18px;
+    background:var(--paper);border:1px solid var(--line);
+    border-left:5px solid var(--river);
+    padding:16px 18px;margin-bottom:12px;border-radius:0;
   }
   .ev.fest{border-left-color:var(--ochre)}
   .ev .date{
-    text-align:center;border-right:1px solid var(--line);padding-right:14px;
+    text-align:center;border-right:1px solid var(--line);padding-right:16px;
   }
-  .ev .date .d{font-family:'Fraunces';font-weight:600;font-size:26px;line-height:1}
-  .ev .date .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:600;margin-top:3px}
+  .ev .date .d{font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--river)}
+  .ev .date .m{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);font-weight:700;margin-top:4px}
   .ev .date .range{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.3}
-  .ev .body h3{font-family:'Fraunces';font-weight:600;font-size:17.5px;line-height:1.2;margin-bottom:4px}
-  .ev .body .meta{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:5px}
-  .ev .body p{font-size:13.5px;color:#3a372f}
+  .ev .body h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;line-height:1.2;margin-bottom:4px;color:var(--river)}
+  .ev .body .meta{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px}
+  .ev .body p{font-size:14px;color:var(--ink)}
   .ev .body .cat{
-    display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-    font-weight:600;color:var(--river-deep);background:#e4e9e1;
-    padding:2px 7px;border-radius:2px;margin-top:7px;
+    display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:700;color:var(--river);background:#E8EDF6;
+    padding:3px 9px;border-radius:0;margin-top:8px;
   }
-  .ev.fest .body .cat{color:#7a3d12;background:#f0e0d0}
+  .ev.fest .body .cat{color:#A11220;background:#FBE3E5}
 
   .note{
-    font-size:12.5px;color:var(--muted);font-style:italic;
-    border-left:2px solid var(--line);padding-left:12px;margin-top:6px;
+    font-size:13px;color:var(--muted);
+    border-left:3px solid var(--ochre);padding-left:12px;margin-top:8px;
   }
 
   /* Umkreis-Rubrik */
   .umkreis-head{
-    border-bottom:2px solid var(--ink);padding-bottom:6px;margin:6px 0 6px;
+    border-bottom:3px solid var(--river);padding-bottom:8px;margin:6px 0 8px;
     display:flex;align-items:baseline;gap:12px;
   }
-  .umkreis-head h2{font-family:'Fraunces';font-weight:600;font-size:27px;letter-spacing:-.01em}
-  .umkreis-head .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-left:auto}
-  .umkreis-intro{font-size:13px;color:var(--muted);margin-bottom:16px;font-style:italic}
+  .umkreis-head h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--river)}
+  .umkreis-head .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);font-weight:700;margin-left:auto}
+  .umkreis-intro{font-size:13.5px;color:var(--muted);margin-bottom:18px}
   .ort-badge{
-    display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-    font-weight:700;color:#fff;background:var(--river-deep);
-    padding:2px 8px;border-radius:2px;margin-bottom:5px;
+    display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:700;color:#fff;background:var(--river);
+    padding:3px 9px;border-radius:0;margin-bottom:6px;
   }
-  .ort-badge .km{opacity:.7;font-weight:500;margin-left:4px}
+  .ort-badge .km{opacity:.65;font-weight:500;margin-left:4px}
 
-  /* Ticket / Infos button */
-  .ev .links{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+  /* Buttons */
+  .ev .links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:11.5px;font-weight:600;letter-spacing:.02em;
-    text-decoration:none;padding:5px 11px;border-radius:3px;
-    border:1px solid var(--river);color:var(--river);background:transparent;
-    transition:background .15s,color .15s;
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'Archivo',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;
+    text-decoration:none;padding:8px 14px;border-radius:0;
+    border:2px solid var(--river);color:var(--river);background:transparent;
+    transition:background .15s,color .15s,border-color .15s;
   }
   .btn:hover{background:var(--river);color:#fff}
   .btn.ticket{border-color:var(--ochre);color:#fff;background:var(--ochre)}
-  .btn.ticket:hover{background:#a5571f;border-color:#a5571f}
-  .btn::before{content:"→";font-weight:700}
-  .btn.ticket::before{content:"🎫";}
+  .btn.ticket:hover{background:#C11622;border-color:#C11622}
+  .btn::before{content:"→";font-weight:800}
+  .btn.ticket::before{content:"🎫"}
 
   footer{
-    border-top:3px double var(--ink);margin-top:40px;padding-top:14px;
-    font-size:11.5px;color:var(--muted);line-height:1.6;
+    border-top:3px solid var(--river);margin-top:44px;padding-top:16px;
+    font-size:12px;color:var(--muted);line-height:1.6;
   }
-  footer strong{color:var(--ink)}
-  footer a{color:var(--river);text-decoration:none}
+  footer strong{color:var(--river);font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  footer a{color:var(--river);text-decoration:none;border-bottom:1px solid var(--line)}
   .sources{margin-top:10px;font-size:10.5px}
 
   @media (max-width:480px){
-    .ev{grid-template-columns:64px 1fr;gap:12px;padding:12px}
+    .ev{grid-template-columns:66px 1fr;gap:12px;padding:13px}
     .ev .date{padding-right:10px}
-    .ev .date .d{font-size:22px}
+    .ev .date .d{font-size:23px}
   }
 
   /* Schwebende Sprung-Navigation */
   .jumpnav{
     position:sticky;top:0;z-index:50;
     display:flex;gap:6px;flex-wrap:wrap;align-items:center;
-    margin:0 0 24px;padding:9px 4px;
-    background:rgba(243,239,228,.92);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    margin:0 0 26px;padding:10px 0;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
   .jumpnav .lbl{
-    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--muted);font-weight:600;margin-right:2px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin-right:4px;
   }
   .jumpnav a{
-    font-size:12px;font-weight:600;letter-spacing:.01em;
+    font-family:'Archivo',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;
     text-decoration:none;color:var(--river);
-    padding:4px 10px;border:1px solid var(--line);border-radius:999px;
-    background:var(--card);transition:background .15s,color .15s,border-color .15s;
+    padding:6px 12px;border:1px solid var(--line);border-radius:0;
+    background:var(--paper);transition:background .15s,color .15s,border-color .15s;
     white-space:nowrap;
   }
   .jumpnav a:hover{background:var(--river);color:#fff;border-color:var(--river)}
   .jumpnav a.active{background:var(--ochre);color:#fff;border-color:var(--ochre)}
 
-  /* Sprungziele nicht unter der Leiste verstecken */
   .town{scroll-margin-top:64px}
 
   /* Nach-oben-Button */
   .totop{
     position:fixed;right:18px;bottom:18px;z-index:60;
-    width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--line);background:var(--card);color:var(--river);
-    font-size:18px;line-height:1;cursor:pointer;
-    box-shadow:0 2px 10px rgba(0,0,0,.12);
-    opacity:0;pointer-events:none;transition:opacity .2s;
+    width:46px;height:46px;border-radius:0;
+    border:none;background:var(--river);color:#fff;
+    font-size:19px;line-height:1;cursor:pointer;
+    box-shadow:0 4px 16px rgba(17,32,60,.25);
+    opacity:0;pointer-events:none;transition:opacity .2s,background .15s;
     display:flex;align-items:center;justify-content:center;
   }
   .totop.show{opacity:1;pointer-events:auto}
-  .totop:hover{background:var(--river);color:#fff;border-color:var(--river)}
+  .totop:hover{background:var(--ochre)}
 
-  .jumpnav a:focus-visible,.totop:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  .jumpnav a:focus-visible,.totop:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition-duration:.01ms!important}
   }
   @media (max-width:480px){
-    .jumpnav{gap:5px;padding:8px 2px}
+    .jumpnav{gap:5px;padding:8px 0}
     .jumpnav .lbl{display:none}
-    .jumpnav a{padding:4px 9px;font-size:11.5px}
+    .jumpnav a{padding:5px 9px;font-size:10.5px}
     .totop{right:12px;bottom:12px}
   }
 
 
 /* ===== Highlights des Monats (Aufmacher) ===== */
   .highlights{
-    background:linear-gradient(180deg,#fbf6ea,#f6efdf);
-    border:1px solid var(--line);border-top:3px solid var(--ochre);
-    border-radius:3px;padding:20px 22px 18px;margin:0 0 26px;
+    background:var(--river);
+    border:none;border-top:6px solid var(--ochre);
+    border-radius:0;padding:28px 26px 22px;margin:0 0 32px;
+    color:#fff;
   }
   .highlights .hl-kick{
-    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
-    color:var(--ochre);font-weight:600;
+    font-family:'Archivo',sans-serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;
+    color:#FF7B84;font-weight:700;
   }
   .highlights h2{
-    font-family:'Fraunces';font-weight:900;font-size:clamp(24px,5.5vw,33px);
-    line-height:1.02;letter-spacing:-.02em;margin:4px 0 6px;
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(28px,6vw,42px);
+    line-height:1;letter-spacing:-.02em;margin:8px 0 8px;color:#fff;
   }
-  .highlights .hl-sub{font-size:13.5px;color:var(--muted);font-style:italic;margin-bottom:16px;max-width:56ch}
+  .highlights .hl-sub{font-size:14px;color:rgba(255,255,255,.72);margin-bottom:20px;max-width:58ch}
   .hl-list{list-style:none;display:grid;gap:10px}
   .hl{
-    display:grid;grid-template-columns:34px 92px 1fr;gap:14px;align-items:start;
-    background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;
+    display:grid;grid-template-columns:38px 92px 1fr;gap:14px;align-items:start;
+    background:var(--paper);border:none;border-radius:0;padding:14px 16px;
+    color:var(--ink);
   }
-  .hl-rank{font-family:'Fraunces';font-weight:900;font-size:23px;color:var(--ochre);line-height:1}
-  .hl-when{font-size:11.5px;font-weight:600;color:var(--river-deep);text-transform:uppercase;letter-spacing:.05em;padding-top:4px;line-height:1.3}
-  .hl-body h3{font-family:'Fraunces';font-weight:600;font-size:17px;line-height:1.15;margin-bottom:3px}
-  .hl-body p{font-size:13px;color:#3a372f;margin-bottom:7px}
-  .hl-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7a3d12;background:#f0e0d0;padding:2px 7px;border-radius:2px;margin-bottom:6px}
+  .hl-rank{font-family:'Archivo',sans-serif;font-weight:900;font-size:25px;color:var(--ochre);line-height:1}
+  .hl-when{font-size:11.5px;font-weight:700;color:var(--river);text-transform:uppercase;letter-spacing:.06em;padding-top:4px;line-height:1.3}
+  .hl-body h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;line-height:1.15;margin-bottom:3px;color:var(--river)}
+  .hl-body p{font-size:13px;color:var(--ink);margin-bottom:8px}
+  .hl-tag{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#A11220;background:#FBE3E5;padding:2px 8px;border-radius:0;margin-bottom:6px}
   .hl-links{display:flex;gap:8px;flex-wrap:wrap}
-  .hl-foot{font-size:12.5px;color:var(--muted);margin-top:15px;border-top:1px dashed var(--line);padding-top:11px}
-  .hl-foot strong{color:var(--ink)}
-  .hl-foot a{color:var(--river);text-decoration:none;border-bottom:1px solid var(--line)}
-  .hl-foot.cont{border-top:0;margin-top:5px;padding-top:0}
+  .hl-foot{font-size:13px;color:rgba(255,255,255,.72);margin-top:18px;border-top:1px solid rgba(255,255,255,.18);padding-top:13px}
+  .hl-foot strong{color:#fff}
+  .hl-foot a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+  .hl-foot.cont{border-top:0;margin-top:6px;padding-top:0}
   #sec-highlights{scroll-margin-top:108px}
   @media (max-width:480px){
-    .hl{grid-template-columns:30px 1fr;gap:5px 10px}
+    .highlights{padding:20px 16px 16px}
+    .hl{grid-template-columns:32px 1fr;gap:5px 10px}
     .hl-when{grid-column:2}
     .hl-body{grid-column:2}
-    .hl-rank{font-size:19px}
+    .hl-rank{font-size:20px}
   }
 
   /* ===== Mediterran-Rubrik ===== */
-  .ev.med{border-left-color:#c25b3a}
-  .ev.med .body .cat{color:#8a3415;background:#f3ddd0}
-  .med-intro{font-size:13px;color:var(--muted);margin-bottom:16px;font-style:italic}
+  .ev.med{border-left-color:var(--ochre)}
+  .ev.med .body .cat{color:#A11220;background:#FBE3E5}
+  .med-intro{font-size:13.5px;color:var(--muted);margin-bottom:18px}
   .med-intro a{color:var(--river);text-decoration:none;border-bottom:1px solid var(--line)}
   .med-badge{
-    display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-    font-weight:700;color:#fff;background:#c25b3a;padding:2px 8px;border-radius:2px;margin-bottom:5px;
+    display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:700;color:#fff;background:var(--ochre);padding:3px 9px;border-radius:0;margin-bottom:6px;
   }
 
   /* ===== Monatsvorschau-Agenda ===== */
-  .agenda{display:grid;gap:4px;margin:0 0 6px}
+  .agenda{display:grid;gap:5px;margin:0 0 8px}
   .agenda .row{
-    display:grid;grid-template-columns:64px 1fr auto;gap:13px;align-items:baseline;
-    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--river);
-    padding:9px 14px;border-radius:2px;
+    display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:baseline;
+    background:var(--card);border:none;border-left:4px solid var(--river);
+    padding:11px 15px;border-radius:0;
   }
   .agenda .row.klassik{border-left-color:var(--ochre)}
-  .agenda .dt{font-family:'Fraunces';font-weight:600;font-size:15px;color:var(--river-deep);line-height:1.15}
+  .agenda .dt{font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;color:var(--river);line-height:1.15}
   .agenda .dt small{display:block;font-family:'Inter';font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
-  .agenda .ttl{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
+  .agenda .ttl{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3}
   .agenda .ttl em{font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px;display:block;margin-top:1px}
-  .agenda .sp{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--river-deep);white-space:nowrap;padding-top:2px}
-  .agenda .row.klassik .sp{color:#7a3d12}
+  .agenda .sp{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--river);white-space:nowrap;padding-top:2px}
+  .agenda .row.klassik .sp{color:var(--ochre)}
   @media (max-width:480px){
-    .agenda .row{grid-template-columns:54px 1fr;gap:3px 11px}
+    .agenda .row{grid-template-columns:56px 1fr;gap:3px 11px}
     .agenda .sp{grid-column:2;padding-top:0;margin-top:-2px}
   }
 
 
 /* ===== Guide-spezifische Stile ===== */
 /* Tabs */
-  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin-bottom:26px;flex-wrap:wrap;
+  .tabs{display:flex;gap:2px;border-bottom:3px solid var(--river);margin-bottom:28px;flex-wrap:wrap;
     position:sticky;top:0;z-index:50;
-    background:rgba(243,239,228,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     padding-top:8px;}
   .tab{
-    font-family:'Inter';font-size:13px;font-weight:600;letter-spacing:.02em;
-    padding:9px 16px;border:none;background:transparent;color:var(--muted);
-    cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;
+    font-family:'Archivo',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:10px 14px;border:none;background:transparent;color:var(--muted);
+    cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-3px;transition:color .15s,border-color .15s;
   }
-  .tab:hover{color:var(--ink)}
-  .tab.active{color:var(--ink);border-bottom-color:var(--ochre)}
+  .tab:hover{color:var(--river)}
+  .tab.active{color:var(--river);border-bottom-color:var(--ochre)}
 
   .panel{display:none}
   .panel.active{display:block;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
   /* Section / Ring header */
-  .ring{margin:0 0 26px}
-  .ring-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--line);padding-bottom:5px;margin-bottom:14px}
-  .ring-head h2{font-family:'Fraunces';font-weight:600;font-size:21px;letter-spacing:-.01em}
-  .ring-head .dist{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-left:auto}
+  .ring{margin:0 0 30px}
+  .ring-head{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding-bottom:7px;margin-bottom:15px}
+  .ring-head h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--river)}
+  .ring-head .dist{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:700;margin-left:auto}
 
   /* Generic item card */
   .item{
-    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--river);
-    padding:14px 16px;margin-bottom:11px;border-radius:2px;
+    background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--river);
+    padding:16px 18px;margin-bottom:11px;border-radius:0;
   }
   .item.star{border-left-color:var(--gold)}
   .item.fest{border-left-color:var(--ochre)}
-  .item .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
-  .item h3{font-family:'Fraunces';font-weight:600;font-size:17px;line-height:1.2}
+  .item .top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+  .item h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17.5px;line-height:1.2;color:var(--river)}
   .item .award{
-    font-size:10.5px;font-weight:700;letter-spacing:.04em;
-    padding:2px 8px;border-radius:2px;white-space:nowrap;
-    color:#5a4410;background:#efe2b8;
+    font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 9px;border-radius:0;white-space:nowrap;
+    color:#7A5C12;background:#F7EDCF;
   }
-  .item .award.bib{color:#7a3d12;background:#f0e0d0}
-  .item .award.local{color:var(--river-deep);background:#dde8e4}
-  .item .award.slow{color:#2e5320;background:#d6e4cb}
-  .item .award.fal{color:#8a2b2b;background:#efd9d9}
-  .item .award.varta{color:#2b4a6a;background:#d9e2ee}
-  .item .award.gm{color:#7a1f2b;background:#f0d6da}
-  .item .award.sa{color:#3a4a2e;background:#dde4cf}
-  .item .award.gusto{color:#6a4a10;background:#efe2c2}
-  .item .award.fs{color:#1f5a52;background:#cfe6e1}
-  .item .award.reg{color:#5a4410;background:#efe2b8}
-  .item .meta{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:5px}
-  .item p{font-size:13.5px;color:#3a372f}
-  .item .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--river-deep);font-weight:600;margin:6px 0 2px}
+  .item .award.bib{color:#A11220;background:#FBE3E5}
+  .item .award.local{color:#44506B;background:#ECEFF4}
+  .item .award.slow{color:#2E5F3C;background:#E2EFE4}
+  .item .award.fal{color:#8E2438;background:#F7E2E6}
+  .item .award.varta{color:#2B4A8A;background:#E2EAF6}
+  .item .award.gm{color:#6B3E8A;background:#EFE5F3}
+  .item .award.sa{color:#5A6324;background:#EEF1DC}
+  .item .award.gusto{color:#7A5417;background:#F8EAD4}
+  .item .award.fs{color:#16635C;background:#DFF0EE}
+  .item .award.reg{color:#7A5C12;background:#F7EDCF}
+  .item .meta{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px}
+  .item p{font-size:14px;color:var(--ink)}
+  .item .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--river);font-weight:700;margin:7px 0 2px}
   .item .stats span{display:inline-flex;align-items:center;gap:4px}
-  .item .links{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
-    text-decoration:none;padding:5px 11px;border-radius:3px;border:1px solid var(--river);color:var(--river);background:transparent;
-    transition:background .15s,color .15s;
-  }
-  .btn:hover{background:var(--river);color:#fff}
-  .btn::before{content:"→";font-weight:700}
+  .item .links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 
-  .lead-note{font-size:12.5px;color:var(--muted);font-style:italic;margin-bottom:18px;border-left:2px solid var(--line);padding-left:12px}
-
-  footer{border-top:3px double var(--ink);margin-top:36px;padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6}
-  footer strong{color:var(--ink)}
-  .sources{margin-top:10px;font-size:10.5px}
+  .lead-note{font-size:13px;color:var(--muted);margin-bottom:20px;border-left:3px solid var(--ochre);padding-left:13px}
 
   @media (max-width:480px){
-    .tab{padding:8px 11px;font-size:12px}
+    .tab{padding:8px 9px;font-size:10.5px}
     .item .top{gap:7px}
     .ring-head{flex-wrap:wrap}
     .ring-head .dist{margin-left:0;flex-basis:100%;margin-top:2px}
   }
 
   /* Accessibility */
-  .tab:focus-visible,.btn:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  .tab:focus-visible,.btn:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;transition-duration:.01ms!important}
     .panel.active{animation:none}
   }
-  .totop{
-    position:fixed;right:18px;bottom:18px;z-index:60;
-    width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--line);background:var(--card);color:var(--river);
-    font-size:18px;line-height:1;cursor:pointer;
-    box-shadow:0 2px 10px rgba(0,0,0,.12);
-    opacity:0;pointer-events:none;transition:opacity .2s;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .totop.show{opacity:1;pointer-events:auto}
-  .totop:hover{background:var(--river);color:#fff;border-color:var(--river)}
-  .totop:focus-visible{outline:2px solid var(--river);outline-offset:2px}
-  @media (max-width:480px){.totop{right:12px;bottom:12px}}
 
 
 /* ===== Hub: oberste Seiten-Navigation ===== */
-.pagenav{position:sticky;top:0;z-index:80;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
-  margin:0 0 4px;padding:10px 4px;background:rgba(243,239,228,.95);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ink);}
-.pagenav button{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.02em;
-  padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
-  cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;}
-.pagenav button:hover{color:var(--ink)}
-.pagenav button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.pagenav button:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+.pagenav{position:sticky;top:0;z-index:80;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;
+  margin:0 calc(50% - 50vw) 8px;padding:10px max(8px,calc(50vw - 420px));background:var(--river);
+  border-bottom:4px solid var(--ochre);}
+.pagenav button{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:9px 18px;border:none;border-radius:0;background:transparent;color:rgba(255,255,255,.7);
+  cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;}
+.pagenav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.pagenav button.active{background:var(--ochre);color:#fff}
+.pagenav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .page{display:none}
 .page.active{display:block}
-.page .jumpnav{top:52px}
-.page .tabs{top:52px}
-.town{scroll-margin-top:108px}
-#page-kultur .ring[id]{scroll-margin-top:108px}
+.page .jumpnav{top:56px}
+.page .tabs{top:56px}
+.town{scroll-margin-top:118px}
+#page-kultur .ring[id]{scroll-margin-top:118px}
 @media (max-width:480px){
-  .pagenav{padding:8px 2px;gap:5px}
-  .pagenav button{padding:7px 13px;font-size:12.5px}
-  .page .jumpnav{top:48px}.page .tabs{top:48px}
+  .pagenav{padding:8px 4px;gap:2px}
+  .pagenav button{padding:8px 12px;font-size:11px}
+  .page .jumpnav{top:50px}.page .tabs{top:50px}
 }
+  .is-past{display:none!important}
 </style>
 </head>
 <body>
@@ -386,7 +387,7 @@
     <h1>Lechtal</h1>
     <div class="sub">
       <span>Lokales aus Landsberg, Gilching &amp; Umgebung</span>
-      <span>Stand: Juni 2026</span>
+      <span>Stand: September 2026</span>
     </div>
   </header>
 
@@ -397,79 +398,79 @@
   </nav>
 
   <div class="page active" id="page-aktuelles">
-<p class="lede">Volksfestzeit am Lech, eine bewegende Ausstellung im Rathausfestsaal und die Vorboten der italienischen Sommerwochen im Fünfseenland – dazu die großen Highlights der Region von Kaltenberg bis zum Ammersee. Ein Überblick über das, was in den kommenden Wochen vor der Haustür passiert.</p>
+<p class="lede">Der Herbst startet mit einem französischen Marktwochenende in der Landsberger Altstadt, dem 20. Fünf Seen Filmfestival am See und dem Finale des Orgelsommers. Danach folgen die Lange Kunstnacht, italienisches Kino in München und die Gilchinger Kulturwoche. Ein Überblick über das, was in den kommenden Wochen vor der Haustür passiert.</p>
   <section class="highlights" id="sec-highlights" aria-label="Highlights des Monats">
-    <span class="hl-kick">Redaktions-Tipps · Juni 2026</span>
+    <span class="hl-kick">Redaktions-Tipps · September 2026</span>
     <h2>Die besten Termine im Monat</h2>
-    <p class="hl-sub">Wenn nur fünf, dann diese — vom Volksfest am Lech über das große Seejubiläum am Ammersee bis zum italienischen Weinfest.</p>
+    <p class="hl-sub">Wenn nur fünf, dann diese — vom französischen Markt am Georg-Hellmair-Platz über das Filmfestival im Fünfseenland bis zur Kulturwoche in Gilching.</p>
     <ol class="hl-list">
       <li class="hl">
         <div class="hl-rank">01</div>
-        <div class="hl-when">12.–21.<br>Juni</div>
+        <div class="hl-when">04.–06.<br>Sept</div>
         <div class="hl-body">
-          <span class="hl-tag">Volksfest</span>
-          <h3>Landsberger Wiesn</h3>
-          <p>„O'zapft is!" an zwei Wochenenden auf der Waitzinger Wiese — das Sommer-Volksfest direkt vor der Haustür.</p>
+          <span class="hl-tag">Markt · Frankreich</span>
+          <h3>Französischer Markt</h3>
+          <p>Drei Tage Frankreich am Georg-Hellmair-Platz: Spezialitäten, Kunsthandwerk und Musik — französisches Lebensgefühl mitten in der Altstadt.</p>
           <div class="hl-links">
             <a class="btn" href="#sec-landsberg">Im Heft</a>
-            <a class="btn" href="https://veranstaltungen.erlebe.bayern/landsberg-am-lech/" target="_blank" rel="noopener">Programm</a>
+            <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Programm</a>
           </div>
         </div>
       </li>
       <li class="hl">
         <div class="hl-rank">02</div>
-        <div class="hl-when">07.–21.<br>Juni</div>
+        <div class="hl-when">03.–13.<br>Sept</div>
         <div class="hl-body">
-          <span class="hl-tag">Jubiläum am See</span>
-          <h3>1250 Jahre Herrsching</h3>
-          <p>Zwei Festwochen am Ammersee: Musik, Kultur und Programm von der Eröffnung mit Blaskapelle bis zu Veranstaltungen am Seeufer.</p>
+          <span class="hl-tag">Filmfestival</span>
+          <h3>20. Fünf Seen Filmfestival</h3>
+          <p>Jubiläumsausgabe mit über 150 Spiel-, Dokumentar- und Kurzfilmen aus Mitteleuropa — gespielt in Starnberg, Gauting, Schloss Seefeld und Weßling.</p>
           <div class="hl-links">
             <a class="btn" href="#sec-umkreis">Im Heft</a>
-            <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+            <a class="btn" href="https://www.fsff.de/" target="_blank" rel="noopener">Programm</a>
           </div>
         </div>
       </li>
       <li class="hl">
         <div class="hl-rank">03</div>
-        <div class="hl-when">13.<br>Juni</div>
+        <div class="hl-when">19.<br>Sept</div>
         <div class="hl-body">
-          <span class="hl-tag">Mediterran</span>
-          <h3>Dolce Vita! Italienisches Weinfest</h3>
-          <p>Der Partnerschaftsverein Cecina–Gilching lädt nach Germering — Weine, Spezialitäten und Dolce-Vita-Stimmung als Vorgeschmack auf die Festa Italiana.</p>
+          <span class="hl-tag">Kunst</span>
+          <h3>26. Lange Kunstnacht</h3>
+          <p>Die Altstadt wird für eine Nacht zur Galerie: Malerei, Skulptur, Fotografie, Performance und Musik in historischen Gebäuden und Gassen. Eintritt frei.</p>
           <div class="hl-links">
-            <a class="btn" href="#sec-mediterran">Rubrik Mediterran</a>
-            <a class="btn" href="https://www.cecina-gilching.de/termin.php" target="_blank" rel="noopener">Termine</a>
+            <a class="btn" href="#sec-landsberg">Im Heft</a>
+            <a class="btn" href="https://www.landsberg.de/tourismus/events/" target="_blank" rel="noopener">Infos</a>
           </div>
         </div>
       </li>
       <li class="hl">
         <div class="hl-rank">04</div>
-        <div class="hl-when">13.–14.<br>Juni</div>
+        <div class="hl-when">09.–25.<br>Okt</div>
         <div class="hl-body">
           <span class="hl-tag">Festival</span>
-          <h3>Klassik 2.0 / Club · Feldafing</h3>
-          <p>Zwei Tage, zwei Orte am See: vom intimen Kammermusik-Erlebnis im Rittersaal bis zur Open Disco mit Live-Band.</p>
+          <h3>Gilchinger Kunst- &amp; Kulturwoche</h3>
+          <p>Über 50 Veranstaltungen an 13 Spielorten unter dem Motto „zusammen.WIRken" — Auftakt am 09.10. mit GANKINO CIRCUS.</p>
           <div class="hl-links">
-            <a class="btn" href="#sec-umkreis">Im Heft</a>
-            <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
+            <a class="btn" href="#sec-gilching">Im Heft</a>
+            <a class="btn" href="https://kulturwoche-gilching.de/" target="_blank" rel="noopener">Programm</a>
           </div>
         </div>
       </li>
       <li class="hl">
         <div class="hl-rank">05</div>
-        <div class="hl-when">ab 12.<br>Juni</div>
+        <div class="hl-when">01.–14.<br>Okt</div>
         <div class="hl-body">
-          <span class="hl-tag">Ausstellung</span>
-          <h3>„Die Kunst von Zhen Shan Ren"</h3>
-          <p>Internationale Ausstellung über Kunst und die Werte Wahrhaftigkeit, Güte, Nachsicht — bereits in über 900 Städten gezeigt, jetzt in Landsberg.</p>
+          <span class="hl-tag">Mediterran</span>
+          <h3>cinema! italia! in München</h3>
+          <p>Die längste Station der Festivaltour: fünf aktuelle italienische Produktionen plus ein Visconti-Klassiker zum 50. Todestag, im Original mit Untertiteln.</p>
           <div class="hl-links">
-            <a class="btn" href="#sec-landsberg">Im Heft</a>
-            <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+            <a class="btn" href="#sec-mediterran">Rubrik Mediterran</a>
+            <a class="btn" href="https://www.cinema-italia.net/" target="_blank" rel="noopener">Tourplan</a>
           </div>
         </div>
       </li>
     </ol>
-    <p class="hl-foot"><strong>Schon vormerken:</strong> Festa Italiana in Gilching (10.–12. Juli) und das Kaltenberger Ritterturnier (ab 10. Juli) — beide weiter unten im Heft.</p>
+    <p class="hl-foot"><strong>Schon vormerken:</strong> Die <a href="#sec-landsberg">Rathauskonzerte</a> starten in die Saison 2026/27 im Festsaal des Historischen Rathauses (im November Wiedersehen mit Flötistin Wally Hase), und ab 24. November steht das <a href="#sec-umkreis">Tollwood Winterfestival</a> auf der Theresienwiese.</p>
     <p class="hl-foot cont"><strong>Aus dem Radio:</strong> Klassik Radio „Nacht der Filmmusik" (<a href="#sec-umkreis">01.12., Isarphilharmonie München</a>) sowie laufende Tagestipps von <a href="https://topfm.imsueden.de/veranstaltungen/" target="_blank" rel="noopener">TOP FM</a> für den Landkreis — mehr im Tab „Kultur".</p>
   </section>
   <nav class="jumpnav" aria-label="Schnellnavigation zu den Orten">
@@ -488,67 +489,69 @@
       <h2>Landsberg am Lech</h2>
       <span class="tag">Kreisstadt</span>
     </div>
+    <div class="secimg" role="img" aria-label="Bayertor in Landsberg am Lech" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Bayertor_Landsberg_am_Lech_01.jpg/1920px-Bayertor_Landsberg_am_Lech_01.jpg')"></div>
 
-    <div class="ev fest">
+    <div class="ev fest" data-until="2026-09-06">
       <div class="date">
-        <div class="d">12.</div>
-        <div class="m">Juni</div>
-        <div class="range">bis 14. &amp; 18.–21.06.</div>
+        <div class="d">4.</div>
+        <div class="m">Sept</div>
+        <div class="range">bis 06.09.</div>
       </div>
       <div class="body">
-        <h3>Landsberger Wiesn 2026</h3>
-        <div class="meta">Waitzinger Wiese · ab 16:00 Uhr</div>
-        <p>„O'zapft is!" – das beliebte Volksfest findet an zwei Wochenenden statt: vom 12. bis 14. Juni und vom 18. bis 21. Juni, mit abwechslungsreichem Programm.</p>
-        <span class="cat">Volksfest · Brauchtum</span>
+        <h3>Französischer Markt 2026</h3>
+        <div class="meta">Georg-Hellmair-Platz · ab 10:00 Uhr</div>
+        <p>Die Stadt lädt vom 4. bis 6. September zum Französischen Markt auf den Georg-Hellmair-Platz: Käse, Wein, Charcuterie und Kunsthandwerk, dazu Musik — „das Lebensgefühl unseres Nachbarlandes" mitten in der Altstadt.</p>
+        <span class="cat">Markt · Frankreich</span>
         <div class="links">
-          <a class="btn" href="https://veranstaltungen.erlebe.bayern/landsberg-am-lech/" target="_blank" rel="noopener">Infos &amp; Programm</a>
+          <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Infos &amp; Programm</a>
         </div>
       </div>
     </div>
 
-    <div class="ev">
+    <div class="ev fest" data-until="2026-09-19">
       <div class="date">
-        <div class="d">12.</div>
-        <div class="m">Juni</div>
+        <div class="d">19.</div>
+        <div class="m">Sept</div>
+        <div class="range">18–23 Uhr</div>
+      </div>
+      <div class="body">
+        <h3>26. Lange Kunstnacht</h3>
+        <div class="meta">Historische Altstadt · Eintritt frei</div>
+        <p>„Architektur trifft Kunst – eine Altstadt als Galerie": Für eine Nacht öffnen historische Gebäude und Gassen für Malerei, Skulptur, Fotografie, Kunsthandwerk, Performances und Musik.</p>
+        <span class="cat">Kunst · Stadtleben</span>
+        <div class="links">
+          <a class="btn" href="https://www.landsberg.de/tourismus/events/" target="_blank" rel="noopener">Events Landsberg</a>
+          <a class="btn" href="https://www.lange-kunstnacht.de/" target="_blank" rel="noopener">Lange Kunstnacht</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev" data-until="2026-09-29">
+      <div class="date">
+        <div class="d">bis</div>
+        <div class="m">29. Sep</div>
         <div class="range">Ausstellung</div>
       </div>
       <div class="body">
-        <h3>„Die Kunst von Zhen Shan Ren"</h3>
-        <div class="meta">ab 10:30 Uhr · Landsberg am Lech</div>
-        <p>Internationale Ausstellung zum Verhältnis von Kunst und den Werten Wahrhaftigkeit, Güte, Nachsicht. Bewegend und inspirierend angelegt – bereits in über 900 Städten und 50 Ländern gezeigt (Veranstalter: Ars Honesta e.V.).</p>
-        <span class="cat">Ausstellung</span>
+        <h3>Cornelia Rapp – „Silent Moves"</h3>
+        <div class="meta">Stadtmuseum Landsberg · ab 10:00 Uhr</div>
+        <p>Sonderausstellung im neu eröffneten Stadtmuseum: künstlerische Arbeiten in polydimensionaler Technik. Läuft noch bis Ende September.</p>
+        <span class="cat">Ausstellung · Museum</span>
         <div class="links">
-          <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+          <a class="btn" href="https://www.museum-landsberg.de/" target="_blank" rel="noopener">Stadtmuseum</a>
         </div>
       </div>
     </div>
 
     <div class="ev">
       <div class="date">
-        <div class="d">10.</div>
-        <div class="m">Juni</div>
+        <div class="d">neu</div>
+        <div class="m">eröffnet</div>
       </div>
       <div class="body">
-        <h3>Buchmarkt bei OSIANDER</h3>
-        <div class="meta">Ludwigstr. 157 · Landsberg</div>
-        <p>Der Buchmarkt mit einer großen Vielfalt an Titeln – Stöbern und Entdecken im Buchhaus an der Ludwigstraße (seit dem Umzug auf 400 m²).</p>
-        <span class="cat">Literatur</span>
-        <div class="links">
-          <a class="btn" href="https://www.osiander.de/buchhandlung/5263" target="_blank" rel="noopener">OSIANDER Landsberg</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
-      <div class="date">
-        <div class="d">Som</div>
-        <div class="m">2026</div>
-        <div class="range">Eröffnung</div>
-      </div>
-      <div class="body">
-        <h3>Neues Stadtmuseum öffnet</h3>
-        <div class="meta">Von-Helfenstein-Gasse · ehem. Jesuitenkolleg</div>
-        <p>Nach fünf Jahren Sanierung eröffnet im Sommer das komplett neu konzipierte Stadtmuseum mit interaktiver Dauerausstellung – Zeitreise von der Stadtgründung über den Salzhandel bis heute. Das Kultur-Highlight des Jahres.</p>
+        <h3>Stadtmuseum im ehemaligen Jesuitenkolleg</h3>
+        <div class="meta">Von-Helfenstein-Gasse · Dauerausstellung &amp; Sonderschauen</div>
+        <p>Nach fünf Jahren Sanierung ist das komplett neu konzipierte Stadtmuseum wieder geöffnet — interaktive Zeitreise von der Stadtgründung über den Salzhandel bis in die Gegenwart, ergänzt um wechselnde Sonderausstellungen.</p>
         <span class="cat">Kunst · Museum</span>
         <div class="links">
           <a class="btn" href="https://www.museum-landsberg.de/" target="_blank" rel="noopener">Museum-Infos</a>
@@ -556,36 +559,87 @@
       </div>
     </div>
 
-    <div class="ev">
+    <div class="ev" data-until="2026-10-02">
       <div class="date">
-        <div class="d">31.</div>
-        <div class="m">Juli</div>
-        <div class="range">bis 07.08.</div>
+        <div class="d">ab</div>
+        <div class="m">04.09.</div>
+        <div class="range">bis 02.10.</div>
       </div>
       <div class="body">
-        <h3>lechART Akademie</h3>
-        <div class="meta">ein- &amp; mehrtägige Workshops · Anmeldung offen</div>
-        <p>Kunstinteressierte und Kreative können in verschiedenen Workshops und Seminaren schöpferisch tätig werden und sich ihren eigenen Kreativplan zusammenstellen.</p>
-        <span class="cat">Kunst · Workshop</span>
+        <h3>Geheimnisvolles Landsberg</h3>
+        <div class="meta">Treffpunkt Bayertor · 19:30 Uhr</div>
+        <p>Abendführung zu romantischen und wenig bekannten Orten der Altstadt — regelmäßige Termine von Anfang September bis Anfang Oktober.</p>
+        <span class="cat">Stadtführung</span>
         <div class="links">
-          <a class="btn" href="https://www.lechart.de/" target="_blank" rel="noopener">lechART</a>
+          <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Termine</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev" data-until="2026-10-16">
+      <div class="date">
+        <div class="d">bis</div>
+        <div class="m">16. Okt</div>
+        <div class="range">abends</div>
+      </div>
+      <div class="body">
+        <h3>Landsberg bei Nacht</h3>
+        <div class="meta">Treffpunkt Hauptplatz · Abendtermine</div>
+        <p>Stadtführung im Laternenlicht durch die historische Altstadt bei Einbruch der Dunkelheit. Regelmäßige Termine noch bis Mitte Oktober; ergänzend laufen die Führungen „Mit dem Nachtwächter durch Landsberg" und „Unterirdisches Landsberg".</p>
+        <span class="cat">Stadtführung</span>
+        <div class="links">
+          <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Termine</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev" data-until="2026-12-03">
+      <div class="date">
+        <div class="d">Do</div>
+        <div class="m">19:00</div>
+        <div class="range">bis 03.12.</div>
+      </div>
+      <div class="body">
+        <h3>Jam Session im Lech Atelier</h3>
+        <div class="meta">Lech Atelier · donnerstags ab 19:00 Uhr</div>
+        <p>Offene Session für Musizierende und Zuhörende — von Anfang September bis Anfang Dezember regelmäßig im Lech Atelier.</p>
+        <span class="cat">Musik · Session</span>
+        <div class="links">
+          <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Termine</a>
         </div>
       </div>
     </div>
 
     <div class="ev">
       <div class="date">
-        <div class="d">ab</div>
-        <div class="m">Sept</div>
-        <div class="range">VVK 28.07.</div>
+        <div class="d">Saison</div>
+        <div class="m">26/27</div>
       </div>
       <div class="body">
-        <h3>Kammermusik im Festsaal</h3>
-        <div class="meta">Historisches Rathaus · acht Ensembles</div>
-        <p>Gleich acht Ensembles sind ab September im Festsaal des Historischen Rathauses zu erleben – klassische Kammermusik im besonderen Ambiente. Vorverkauf startet am 28. Juli.</p>
-        <span class="cat">Musik · Klassik · Vorschau</span>
+        <h3>Rathauskonzerte im Festsaal</h3>
+        <div class="meta">Historisches Rathaus · Kammermusik · sechs Abendkonzerte &amp; Familienkonzert</div>
+        <p>Die Konzertreihe geht in ihre Saison 2026/27: Kammermusik auf internationalem Niveau im Festsaal des Historischen Rathauses, im November mit einem Wiedersehen mit Flötistin Wally Hase. Tickets über das Theaterbüro, Reisebüro Vivell und online.</p>
+        <span class="cat">Musik · Klassik</span>
         <div class="links">
-          <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Programm</a>
+          <a class="btn" href="https://www.landsberg.de/kultur/musik/konzertreihen/" target="_blank" rel="noopener">Konzertreihen</a>
+          <a class="btn" href="https://www.kulturinlandsberg.de/" target="_blank" rel="noopener">Kultur in Landsberg</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="date">
+        <div class="d">Mi</div>
+        <div class="m">Do · Sa</div>
+        <div class="range">wöchentlich</div>
+      </div>
+      <div class="body">
+        <h3>Märkte am Hauptplatz</h3>
+        <div class="meta">Hauptplatz</div>
+        <p>Wochenmarkt mittwochs und samstags (bis ca. 13:00 Uhr) mit Obst, Gemüse und Spezialitäten; donnerstags der Bauernmarkt (14:00–18:00 Uhr) mit regionalen, saisonalen Produkten direkt vom Erzeuger.</p>
+        <span class="cat">Markt · Regional</span>
+        <div class="links">
+          <a class="btn" href="https://www.landsberg.de/tourismus/events/" target="_blank" rel="noopener">Events Landsberg</a>
         </div>
       </div>
     </div>
@@ -597,28 +651,11 @@
       </div>
       <div class="body">
         <h3>Stadttheater Landsberg</h3>
-        <div class="meta">Schlossergasse · Schauspiel, Konzerte, Comedy · im Sommer Amphitreon</div>
-        <p>Das Bürgertheater von 1878 (375 Plätze) bespielt ganzjährig Schauspiel, Konzerte und Comedy; im Sommer kommt die Open-Air-Bühne Amphitreon dazu. Tickets meist über reservix/eventim. Aktueller Spielplan auf der Theaterseite.</p>
+        <div class="meta">Schlossergasse · Schauspiel, Konzerte, Comedy, Filmforum</div>
+        <p>Das Bürgertheater von 1878 (375 Plätze) bespielt ganzjährig Schauspiel, Konzerte, Kabarett und Kindertheater, dazu das Filmforum. Tickets meist über reservix/eventim. Die Termine des Monats stehen unten unter „Bühne &amp; Konzerte".</p>
         <span class="cat">Theater · Musik</span>
         <div class="links">
           <a class="btn" href="https://stadttheater-landsberg.de/programm-neu/" target="_blank" rel="noopener">Spielplan &amp; Tickets</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
-      <div class="date">
-        <div class="d">19.</div>
-        <div class="m">Sept</div>
-        <div class="range">vormerken</div>
-      </div>
-      <div class="body">
-        <h3>26. Lange Kunstnacht</h3>
-        <div class="meta">Sa, 19.09. · 18–23 Uhr · Innenstadt</div>
-        <p>Vormerken für den Spätsommer: Die Altstadt wird für eine Nacht zur Galerie – Malerei, Skulptur, Fotografie, Musik und Performances. Eintritt frei, Anmeldungen ab sofort möglich.</p>
-        <span class="cat">Vorschau · Kunst</span>
-        <div class="links">
-          <a class="btn" href="https://www.lange-kunstnacht.de/" target="_blank" rel="noopener">Lange Kunstnacht</a>
         </div>
       </div>
     </div>
@@ -628,44 +665,60 @@
   <section class="town" id="sec-buehne">
     <div class="umkreis-head">
       <h2>Bühne &amp; Konzerte · Landsberg</h2>
-      <span class="tag">Monatsvorschau Juni</span>
+      <span class="tag">Monatsvorschau September</span>
     </div>
-    <p class="med-intro">Klassik, Theater, Ballett und Jazz im Juni – die konkreten Termine im Stadttheater (Schlossergasse) und beim Orgelsommer. Tickets meist über reservix/eventim bzw. Abendkasse.</p>
+    <div class="secimg" role="img" aria-label="Stadttheater Landsberg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Landsberg_Stadttheater_01.jpg/1920px-Landsberg_Stadttheater_01.jpg')"></div>
+    <p class="med-intro">Orgel, Poetry Slam, Kindertheater und Konzert im September – die konkreten Termine im Stadttheater (Schlossergasse) und beim Orgelsommer, der in diesem Monat sein Saisonfinale feiert. Tickets meist über reservix/eventim bzw. Abendkasse.</p>
 
     <div class="agenda">
-      <div class="row">
-        <div class="dt">Do 11.<small>20:00</small></div>
-        <div class="ttl">Chronik der laufenden Entgleisungen<em>Stadttheater</em></div>
-        <div class="sp">Schauspiel</div>
-      </div>
-      <div class="row klassik">
-        <div class="dt">Sa 13.<small>11:15</small></div>
-        <div class="ttl">41. Internationaler Orgelsommer – Auftakt<em>Stadtpfarrkirche Mariä Himmelfahrt · dann samstags bis September</em></div>
+      <div class="row klassik" data-until="2026-09-05">
+        <div class="dt">Sa 05.<small>11:15</small></div>
+        <div class="ttl">Orgelsommer: David Briggs (New York)<em>Stadtpfarrkirche Mariä Himmelfahrt · 10 € / erm. 8 €</em></div>
         <div class="sp">Klassik · Orgel</div>
       </div>
-      <div class="row">
-        <div class="dt">So 14.<small>11:00</small></div>
-        <div class="ttl">Exhibition on Screen: Frida Kahlo (OmU)<em>Stadttheater · Filmforum</em></div>
-        <div class="sp">Film</div>
+      <div class="row" data-until="2026-09-11">
+        <div class="dt">Fr 11.<small>19:30</small></div>
+        <div class="ttl">Poetry Slam<em>Stadttheater</em></div>
+        <div class="sp">Literatur</div>
       </div>
-      <div class="row">
-        <div class="dt">Di 16.<small>20:00</small></div>
-        <div class="ttl">Dinge, die ich sicher weiß<em>Stadttheater</em></div>
-        <div class="sp">Schauspiel</div>
+      <div class="row klassik" data-until="2026-09-12">
+        <div class="dt">Sa 12.<small>11:15</small></div>
+        <div class="ttl">Orgelsommer: Konstantin Reymaier (Wien)<em>Stadtpfarrkirche Mariä Himmelfahrt · Domorganist St. Stephan</em></div>
+        <div class="sp">Klassik · Orgel</div>
       </div>
-      <div class="row">
-        <div class="dt">19.–21.<small>Fr–So</small></div>
-        <div class="ttl">Cluedo – live dead on Stage<em>Stadttheater · Krimi-Komödie</em></div>
-        <div class="sp">Schauspiel</div>
+      <div class="row klassik" data-until="2026-09-19">
+        <div class="dt">Sa 19.<small>11:15</small></div>
+        <div class="ttl">Orgelsommer-Finale: Carlos Paterson (Valencia)<em>Stadtpfarrkirche Mariä Himmelfahrt · Abschluss der 41. Saison</em></div>
+        <div class="sp">Klassik · Orgel</div>
       </div>
-      <div class="row">
-        <div class="dt">27./28.<small>11 &amp; 14:30</small></div>
-        <div class="ttl">Schneewittchen und die sieben Zwerge<em>Stadttheater · Ballett, auch für Familien</em></div>
-        <div class="sp">Ballett</div>
+      <div class="row" data-until="2026-09-19">
+        <div class="dt">Sa 19.<small>19:00</small></div>
+        <div class="ttl">Ellinor-Holland-Kunstpreis · Preisverleihung<em>Stadttheater</em></div>
+        <div class="sp">Kunst</div>
+      </div>
+      <div class="row" data-until="2026-09-23">
+        <div class="dt">Mi 23.<small>15:00</small></div>
+        <div class="ttl">Das kleine Gespenst<em>Stadttheater · für Familien</em></div>
+        <div class="sp">Kindertheater</div>
+      </div>
+      <div class="row" data-until="2026-09-25">
+        <div class="dt">Fr 25.<small>16:00</small></div>
+        <div class="ttl">Draculina<em>Stadttheater · für Familien</em></div>
+        <div class="sp">Kindertheater</div>
+      </div>
+      <div class="row" data-until="2026-09-26">
+        <div class="dt">Sa 26.<small>20:00</small></div>
+        <div class="ttl">Was geschah mit Baby Jane?<em>Stadttheater · Figurentheater</em></div>
+        <div class="sp">Theater</div>
+      </div>
+      <div class="row" data-until="2026-09-27">
+        <div class="dt">So 27.<small>19:00</small></div>
+        <div class="ttl">Prepared<em>Stadttheater</em></div>
+        <div class="sp">Konzert</div>
       </div>
     </div>
 
-    <p class="note">Jazz- &amp; Konzert-Vorschau Juli im Stadttheater: 23.07. Rainer von Vielen · 25.07. The Moonband &amp; Peter Doran · 26.07. MicroOrganisms (Enders/Chicco/Rossy) · 30.07. FRIGG · 31.07. Bella Wakame &amp; Le Millipede.</p>
+    <p class="note">Oktober-Vorschau im Stadttheater: 01./02.10. Stoppok &amp; Artgenossen · 03.10. Lars Reichow „Boomerland" · 06.–08.10. Nibelungen Musical „Drag me to Valhalla" · 09.10. Alfred Dorfer · 17.10. Robyn Hitchcock · 21.10. Eric Bibb · 22.10. Martin Schmitt · 28.10. OHNE ROLF „Unter Druck" · 29.10. Das Bildnis des Dorian Gray · 30.10. Poetry Slam.</p>
     <div class="links" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn" href="https://stadttheater-landsberg.de/programm-neu/" target="_blank" rel="noopener">Stadttheater · Spielplan</a>
       <a class="btn" href="https://landsberger-orgelsommer.de/" target="_blank" rel="noopener">Orgelsommer</a>
@@ -679,59 +732,9 @@
       <h2>Gilching</h2>
       <span class="tag">Fünfseenland</span>
     </div>
+    <div class="secimg" role="img" aria-label="Ortszentrum Gilching" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gilching_Ortszentrum.jpg/1920px-Gilching_Ortszentrum.jpg')"></div>
 
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">03.</div>
-        <div class="m">Juli</div>
-        <div class="range">Festauftakt</div>
-      </div>
-      <div class="body">
-        <h3>100 Jahre DJK Würmtal</h3>
-        <div class="meta">Einlass 17:30 · Beginn 18:00 Uhr</div>
-        <p>Festwochenende vom 3. bis 5. Juli zum 100-jährigen Jubiläum: Festauftakt mit der Cover-Rockband Reload &amp; Austria Project Pur, Live-Abend am Samstag, Festzug und Weißwurst-Frühschoppen am Sonntag.</p>
-        <span class="cat">Vereinsjubiläum · Live</span>
-        <div class="links">
-          <a class="btn" href="https://www.djk-wuermtal.de/de/unser-verein/100-jahre-djk/" target="_blank" rel="noopener">100-Jahre-Programm</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">10.</div>
-        <div class="m">Juli</div>
-        <div class="range">bis 12.07.</div>
-      </div>
-      <div class="body">
-        <h3>Festa Italiana</h3>
-        <div class="meta">Marktplatz Gilching</div>
-        <p>Seit 1989 pflegt Gilching die Partnerschaft mit der toskanischen Stadt Cecina – gefeiert wird wieder am Marktplatz, mit Musik, Tanz und Kulinarik. Fr ab 16 Uhr, Sa ab 12 Uhr, So ab 11 Uhr. Mehr dazu in der Rubrik <a href="#sec-mediterran" style="color:var(--river)">Mediterran am Lech</a>.</p>
-        <span class="cat">Stadtfest · Partnerschaft</span>
-        <div class="links">
-          <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/sonderveranstaltungen/" target="_blank" rel="noopener">Infos Gilching</a>
-          <a class="btn" href="https://www.cecina-gilching.de/" target="_blank" rel="noopener">Cecina-Gilching</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
-      <div class="date">
-        <div class="d">bis</div>
-        <div class="m">12. Jun</div>
-      </div>
-      <div class="body">
-        <h3>„Kontraste Verbindungen"</h3>
-        <div class="meta">Monika Jasmine &amp; Janine May · Kultur im Rathaus</div>
-        <p>Ausstellung bis 12. Juni 2026, eröffnet durch Ersten Bürgermeister Stefan Siegl.</p>
-        <span class="cat">Ausstellung</span>
-        <div class="links">
-          <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/" target="_blank" rel="noopener">Kultur im Rathaus</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
+    <div class="ev fest" data-until="2026-10-25">
       <div class="date">
         <div class="d">09.</div>
         <div class="m">Okt</div>
@@ -739,11 +742,44 @@
       </div>
       <div class="body">
         <h3>Gilchinger Kunst- &amp; Kulturwoche</h3>
-        <div class="meta">12. Ausgabe · Motto „zusammen.WIRKEN" · 13 Spielorte</div>
-        <p>17 Tage, über 50 Veranstaltungen: Musik, Theater, Literatur, bildende Kunst, Film und Mitmach-Angebote von lokalen Akteuren. Zuletzt knapp 3.000 Besucher – das Kultur-Highlight des Gilchinger Jahres.</p>
-        <span class="cat">Festival · Kunst · Musik · Vorschau</span>
+        <div class="meta">12. Ausgabe · Motto „zusammen.WIRken" · 13 Spielorte</div>
+        <p>17 Tage, über 50 Veranstaltungen: Musik, Theater, Literatur, bildende Kunst, Film und Mitmach-Angebote. Auftakt am Freitag, 09.10., mit GANKINO CIRCUS und „Das Gegenteil von Rock'n'Roll"; dazu die Lange Museumsnacht im Schichtwerk, Lesungen, Oper, Kindertheater und ein „Bunter Abend". Finale am Sonntag, 25.10., mit dem Kinder- und Jugendkulturtag im Rathaus.</p>
+        <span class="cat">Festival · Kunst · Musik</span>
         <div class="links">
           <a class="btn" href="https://kulturwoche-gilching.de/" target="_blank" rel="noopener">Programm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev" data-until="2026-09-10">
+      <div class="date">
+        <div class="d">bis</div>
+        <div class="m">10. Sep</div>
+      </div>
+      <div class="body">
+        <h3>DEMENSCH – Karikaturen von Peter Gaymann</h3>
+        <div class="meta">Rathaus Gilching · zu den Öffnungszeiten</div>
+        <p>„Mit Humor verstehen lernen": Die Ausstellung des bekannten Zeichners nähert sich dem Thema Demenz mit Karikaturen — noch bis 10. September im Rathaus zu sehen.</p>
+        <span class="cat">Ausstellung</span>
+        <div class="links">
+          <a class="btn" href="https://events.gilching.de/gilching/" target="_blank" rel="noopener">Veranstaltungskalender</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev fest" data-until="2026-10-11">
+      <div class="date">
+        <div class="d">11.</div>
+        <div class="m">Okt</div>
+        <div class="range">Ortskern</div>
+      </div>
+      <div class="body">
+        <h3>Traditioneller Marktsonntag</h3>
+        <div class="meta">Ortskern Gilching</div>
+        <p>Verkaufsstände, Kulinarik und Herbststimmung im Ortskern — fester Termin im Gilchinger Kalender, in diesem Jahr mitten in der Kulturwoche.</p>
+        <span class="cat">Markt · Ortsleben</span>
+        <div class="links">
+          <a class="btn" href="https://www.gilching.de/" target="_blank" rel="noopener">Gemeinde Gilching</a>
         </div>
       </div>
     </div>
@@ -760,23 +796,7 @@
         <span class="cat">Musik · Ausstellung</span>
         <div class="links">
           <a class="btn" href="https://www.gilching.de/kultur-freizeit/kultur-im-rathaus/" target="_blank" rel="noopener">Programm</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
-      <div class="date">
-        <div class="d">11.</div>
-        <div class="m">Okt</div>
-        <div class="range">vormerken</div>
-      </div>
-      <div class="body">
-        <h3>Traditioneller Marktsonntag</h3>
-        <div class="meta">Ortskern Gilching</div>
-        <p>Vorschau Herbst: Verkaufsstände, Kulinarik und Herbststimmung – fester Termin im Gilchinger Kalender.</p>
-        <span class="cat">Vorschau · Markt</span>
-        <div class="links">
-          <a class="btn" href="https://www.gilching.de/" target="_blank" rel="noopener">Gemeinde Gilching</a>
+          <a class="btn" href="https://events.gilching.de/gilching/" target="_blank" rel="noopener">Kalender</a>
         </div>
       </div>
     </div>
@@ -788,38 +808,58 @@
       <h2>Mediterran am Lech</h2>
       <span class="tag">Italianità · España · Cuisine</span>
     </div>
-    <p class="med-intro">Südliches Flair vor der Haustür: Höhepunkt ist die <a href="#sec-gilching">Festa Italiana in Gilching</a> (10.–12. Juli) – drumherum gibt es italienisches Kino, spanischen Flamenco und französische Küche in erreichbarer Nähe. Hier alles gebündelt.</p>
+    <div class="secimg" role="img" aria-label="Tapas-Theke" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Typische_Tapa-Theke_in_Roses%2C_Katalonien_%28Spanien%29.jpg/1920px-Typische_Tapa-Theke_in_Roses%2C_Katalonien_%28Spanien%29.jpg')"></div>
+    <p class="med-intro">Südliches Flair vor der Haustür: Im Herbst kommt Frankreich mit dem <a href="#sec-landsberg">Französischen Markt</a> direkt in die Landsberger Altstadt (04.–06.09.), Italien läuft im Oktober als Filmtour durch die Münchner Kinos. Dazu spanische Kultur am Instituto Cervantes und die Vereinsarbeit des Partnerschaftsvereins Cecina–Gilching.</p>
 
-    <div class="ev med">
+    <div class="ev med" data-until="2026-10-14">
       <div class="date">
-        <div class="d">13.</div>
-        <div class="m">Juni</div>
+        <div class="d">01.</div>
+        <div class="m">Okt</div>
+        <div class="range">bis 14.10.</div>
       </div>
       <div class="body">
-        <span class="med-badge">Italien · Wein</span>
-        <h3>Dolce Vita! Italienisches Weinfest</h3>
-        <div class="meta">Stadthalle Germering · ab 16:00 Uhr · Anmeldung erbeten</div>
-        <p>Der Partnerschaftsverein Cecina–Gilching lädt zum italienischen Weinfest – Weine, Spezialitäten und Dolce-Vita-Stimmung als Vorgeschmack auf die Festa Italiana im Juli.</p>
-        <span class="cat">Weinfest · Partnerschaft</span>
+        <span class="med-badge">Italien · Film</span>
+        <h3>cinema! italia! – München</h3>
+        <div class="meta">Münchner Programmkinos · Original mit Untertiteln</div>
+        <p>Die Festivaltour bringt seit fast 30 Jahren aktuelles italienisches Autorenkino nach Deutschland. München ist mit rund zwei Wochen die längste Station der Tour 2026 (10.09.–16.12., über 36 Städte): fünf aktuelle Produktionen plus ein Klassiker von Luchino Visconti zum 50. Todestag.</p>
+        <span class="cat">Filmreihe · Italien</span>
         <div class="links">
-          <a class="btn" href="https://www.cecina-gilching.de/termin.php" target="_blank" rel="noopener">Cecina-Gilching · Termine</a>
+          <a class="btn" href="https://www.cinema-italia.net/" target="_blank" rel="noopener">cinema! italia!</a>
         </div>
       </div>
     </div>
 
-    <div class="ev med">
+    <div class="ev med" data-until="2026-09-06">
       <div class="date">
-        <div class="d">Kino</div>
-        <div class="m">Tour</div>
+        <div class="d">04.</div>
+        <div class="m">Sept</div>
+        <div class="range">bis 06.09.</div>
       </div>
       <div class="body">
-        <span class="med-badge">Italien · Film</span>
-        <h3>Cinema! Italia! – italienisches Kino</h3>
-        <div class="meta">Filmtour in 35 Städten · München &amp; Programmkinos</div>
-        <p>Seit 28 Jahren bringt die Festivaltour aktuelles italienisches Autorenkino in die deutschen Kinos – neue Filme renommierter Regisseure und Debüts im Original mit Untertiteln. Spielorte und Termine über die Festivalseite.</p>
-        <span class="cat">Filmreihe · Italien</span>
+        <span class="med-badge">Frankreich · Markt</span>
+        <h3>Französischer Markt Landsberg</h3>
+        <div class="meta">Georg-Hellmair-Platz · ab 10:00 Uhr</div>
+        <p>Drei Tage französische Marktkultur mitten in Landsberg, auf dem Georg-Hellmair-Platz. Der mediterranste Termin des Monats, und das ohne Anfahrt.</p>
+        <span class="cat">Markt · Frankreich</span>
         <div class="links">
-          <a class="btn" href="https://www.cinema-italia.net/" target="_blank" rel="noopener">cinema! italia!</a>
+          <a class="btn" href="https://veranstaltungen.landsberg.de/landsberg-am-lech/" target="_blank" rel="noopener">Infos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev med" data-until="2026-09-03">
+      <div class="date">
+        <div class="d">03.</div>
+        <div class="m">Sept</div>
+      </div>
+      <div class="body">
+        <span class="med-badge">Italien · Verein</span>
+        <h3>Stammtisch Cecina–Gilching</h3>
+        <div class="meta">Rusticone, Gilching · 18:00 Uhr · Anmeldung erforderlich</div>
+        <p>Offener Stammtisch des Partnerschaftsvereins Cecina–Gilching, der seit 1989 die Verbindung in die Toskana pflegt. Weitere Herbsttermine werden über die Vereinsseite bekanntgegeben.</p>
+        <span class="cat">Stammtisch · Partnerschaft</span>
+        <div class="links">
+          <a class="btn" href="https://www.cecina-gilching.de/termin.php" target="_blank" rel="noopener">Cecina-Gilching · Termine</a>
         </div>
       </div>
     </div>
@@ -833,7 +873,7 @@
         <span class="med-badge">Spanien · Tanz &amp; Klassik</span>
         <h3>Flamenco &amp; spanische Kultur in München</h3>
         <div class="meta">Instituto Cervantes · Flamenco-Bühnen · ~50 Min · A96</div>
-        <p>Spanische Musik und Tanz laufen über das Instituto Cervantes (Konzerte, oft bei freiem Eintritt) und die aktive Münchner Flamenco-Szene – von Tablao-Abenden bis zu Gastspielen wie „Art of Andalucia" im Max-Joseph-Saal. Einzeltermine über die Kalender.</p>
+        <p>Spanische Musik und Tanz laufen über das Instituto Cervantes (Konzerte, oft bei freiem Eintritt) und die aktive Münchner Flamenco-Szene – von Tablao-Abenden bis zu Gastspielen. Einzeltermine über die Kalender.</p>
         <span class="cat">Flamenco · Klassik · Spanien</span>
         <div class="links">
           <a class="btn" href="https://munich.cervantes.es/de/kultur_spanisch/unsere_veranstaltungen/naechste_kulturveranstaltungen_spanisch.htm" target="_blank" rel="noopener">Cervantes-Programm</a>
@@ -875,10 +915,13 @@
       </div>
       <div class="body">
         <h3>Aktuell keine bestätigten Termine</h3>
-        <div class="meta">Gemeinde-Kalender: keine anstehenden Veranstaltungen gelistet</div>
+        <div class="meta">Gemeinde-Kalender: „Es sind keine anstehenden Veranstaltungen vorhanden"</div>
         <p>Für den Newsletter-Zeitraum sind im offiziellen Veranstaltungskalender der Gemeinde keine festen Termine eingetragen. Erfahrungsgemäß folgen im Jahresverlauf das Dorffest sowie das Lindenfest an der alten Marienlinde – Termine werden kurzfristig auf der Gemeinde-Website bekanntgegeben.</p>
         <span class="cat">Hinweis · Wiederkehrend</span>
-        <p class="note">Tipp: Vieles aus Schwifting läuft über die umliegenden Orte – die Landsberger Wiesn ist nur wenige Minuten entfernt.</p>
+        <p class="note">Tipp: Vieles aus Schwifting läuft über die umliegenden Orte – der Französische Markt und die Lange Kunstnacht in Landsberg sind nur wenige Minuten entfernt.</p>
+        <div class="links">
+          <a class="btn" href="https://gemeinde-schwifting.de/veranstaltungen/" target="_blank" rel="noopener">Gemeinde-Kalender</a>
+        </div>
       </div>
     </div>
   </section>
@@ -889,92 +932,39 @@
       <h2>Im Umkreis</h2>
       <span class="tag">40 km um Landsberg</span>
     </div>
+    <div class="secimg" role="img" aria-label="Segelboot auf dem Ammersee" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Segelboot_Ammersee-2.jpg/1920px-Segelboot_Ammersee-2.jpg')"></div>
     <p class="umkreis-intro">Kuratierte Highlights aus der Region – größere Feste, Festivals und namhafte Reihen, die einen Ausflug wert sind.</p>
 
-    <div class="ev fest">
+    <div class="ev fest" data-until="2026-09-13">
       <div class="date">
-        <div class="d">10.</div>
-        <div class="m">Juli</div>
-        <div class="range">bis 26.07.</div>
+        <div class="d">03.</div>
+        <div class="m">Sept</div>
+        <div class="range">bis 13.09.</div>
       </div>
       <div class="body">
-        <span class="ort-badge">Geltendorf <span class="km">· ~15 km</span></span>
-        <h3>Kaltenberger Ritterturnier</h3>
-        <div class="meta">Schloss Kaltenberg · 3 Wochenenden · Gauklernacht 10.07.</div>
-        <p>Das größte Ritterturnier der Welt: Arena-Show mit Lanzenstechen, über 150 Marktstände, Live-Bühnen und Feuershow. Held der Story 2026 ist der junge Albrecht.</p>
-        <span class="cat">Mittelalterfestival</span>
+        <span class="ort-badge">Fünfseenland <span class="km">· ~30–40 km</span></span>
+        <h3>20. Fünf Seen Filmfestival</h3>
+        <div class="meta">Starnberg, Gauting, Schloss Seefeld &amp; Weßling</div>
+        <p>Jubiläumsausgabe des Internationalen Festivals des mitteleuropäischen Films: über 150 Spiel-, Dokumentar- und Kurzfilme mit Schwerpunkt Deutschland, Österreich, Schweiz und Südtirol, dazu Gäste aus Regie und Schauspiel.</p>
+        <span class="cat">Filmfestival</span>
         <div class="links">
-          <a class="btn ticket" href="https://www.eventim.de/artist/kaltenberger-ritterturnier/" target="_blank" rel="noopener">Tickets (eventim)</a>
-          <a class="btn" href="https://www.ritterturnier.de/" target="_blank" rel="noopener">Programm</a>
+          <a class="btn" href="https://www.fsff.de/" target="_blank" rel="noopener">Programm</a>
+          <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Veranstaltungskalender</a>
         </div>
       </div>
     </div>
 
-    <div class="ev fest">
+    <div class="ev fest" data-until="2026-11-15">
       <div class="date">
-        <div class="d">07.</div>
-        <div class="m">Juni</div>
-        <div class="range">bis 21.06.</div>
-      </div>
-      <div class="body">
-        <span class="ort-badge">Herrsching <span class="km">· ~30 km</span></span>
-        <h3>1250 Jahre Herrsching</h3>
-        <div class="meta">Zwei Festwochen am Ammersee</div>
-        <p>Herrsching feiert großes Jubiläum: zwei Wochen voller Musik, Kultur und Programm – von der Eröffnungsfeier mit Blaskapelle bis zu zahlreichen Veranstaltungen am See.</p>
-        <span class="cat">Stadtjubiläum · Fest</span>
-        <div class="links">
-          <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
-      <div class="date">
-        <div class="d">13.</div>
-        <div class="m">Juni</div>
-        <div class="range">&amp; 14.06.</div>
-      </div>
-      <div class="body">
-        <span class="ort-badge">Feldafing <span class="km">· ~38 km</span></span>
-        <h3>Klassik 2.0 / Club</h3>
-        <div class="meta">Schloss Kempfenhausen &amp; Marstall am See</div>
-        <p>Zwei Tage, zwei Orte: vom intimen Kammermusik-Erlebnis im Rittersaal bis zur Open Disco mit Live-Band am See. Bewusst kontrastreiches Festival-Format.</p>
-        <span class="cat">Klassik · Festival</span>
-        <div class="links">
-          <a class="btn" href="https://www.starnbergammersee.de/entdecken-erleben/veranstaltungskalender" target="_blank" rel="noopener">Infos</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">30.</div>
-        <div class="m">Juli</div>
-        <div class="range">bis 03.08.</div>
-      </div>
-      <div class="body">
-        <span class="ort-badge">Dießen <span class="km">· ~20 km</span></span>
-        <h3>Festtage am See</h3>
-        <div class="meta">Dießen am Ammersee</div>
-        <p>Eines der größten klar datierten Feste am Ammersee 2026 – Sommerfest direkt am See, familienfreundlich und gut mit der Ammerseebahn erreichbar.</p>
-        <span class="cat">Seefest · Vorschau</span>
-        <div class="links">
-          <a class="btn" href="https://www.diessen.de/kultur-freizeit/veranstaltungen" target="_blank" rel="noopener">Infos</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">2026</div>
-        <div class="m">Jubel</div>
-        <div class="range">Wiederöffn.</div>
+        <div class="d">bis</div>
+        <div class="m">15. Nov</div>
+        <div class="range">Jubiläum</div>
       </div>
       <div class="body">
         <span class="ort-badge">Bernried <span class="km">· ~40 km</span></span>
         <h3>25 Jahre Buchheim Museum</h3>
         <div class="meta">Museum der Phantasie · am Starnberger See</div>
-        <p>Kultureller Leuchtturm des Fünfseenlands: Zum 25-Jahre-Jubiläum läuft die Ausstellung „Aufruhr der Farben" (Schmidt-Rottluff &amp; die „Brücke"), ab 25.07. „Ringelnatz als Maler". Im Herbst eröffnet der Erweiterungsbau. Schiffsförmiger Behnisch-Bau direkt am Seeufer.</p>
+        <p>Kultureller Leuchtturm des Fünfseenlands im Jubiläumsjahr: „Aufruhr der Farben" mit Karl Schmidt-Rottluff und dem Erbe der „Brücke" läuft bis 15.11., die Jubiläumsschau „25 Jahre Buchheim Museum" bis 11.10., „Es hat sich selbst aus mir gemalt" mit Ringelnatz als Maler bis 04.10. Parallel dazu die Bernrieder Kunstausstellung. Die Gesamtwiedereröffnung nach dem Erweiterungsbau ist für Herbst 2026 geplant.</p>
         <span class="cat">Museum · Expressionismus</span>
         <div class="links">
           <a class="btn" href="https://www.buchheimmuseum.de/" target="_blank" rel="noopener">Museum</a>
@@ -982,98 +972,61 @@
       </div>
     </div>
 
-    <div class="ev">
+    <div class="ev" data-until="2026-09-06">
       <div class="date">
-        <div class="d">08.</div>
-        <div class="m">Aug</div>
+        <div class="d">06.</div>
+        <div class="m">Sept</div>
+        <div class="range">15:00 Uhr</div>
       </div>
       <div class="body">
-        <span class="ort-badge">Bernried <span class="km">· ~40 km</span></span>
-        <h3>Lange Nacht der Kunst</h3>
-        <div class="meta">Buchheim Museum · ab 18 Uhr</div>
-        <p>Kinder-Workshop und Kreativkurs an der „MS Phantasie", Impuls-Führungen und um 20 Uhr ein Wandelkonzert mit Saxophon. Sommerabend zwischen Kunst, Park und See.</p>
-        <span class="cat">Kunst · Musik</span>
+        <span class="ort-badge">Dießen <span class="km">· ~20 km</span></span>
+        <h3>Jazz im Schacky-Park: The Hess Brothers</h3>
+        <div class="meta">Schacky-Park Dießen · 15:00 Uhr</div>
+        <p>Sonntagnachmittags-Jazz im historischen Landschaftspark am Ammersee – gut mit der Ammerseebahn erreichbar.</p>
+        <span class="cat">Jazz · Open Air</span>
         <div class="links">
-          <a class="btn" href="https://www.buchheimmuseum.de/aktuell/2026/25jahre" target="_blank" rel="noopener">Programm</a>
+          <a class="btn" href="https://www.diessen.de/kultur-freizeit/veranstaltungen" target="_blank" rel="noopener">Infos</a>
         </div>
       </div>
     </div>
 
-    <div class="ev">
+    <div class="ev" data-until="2026-09-13">
       <div class="date">
-        <div class="d">25.</div>
-        <div class="m">Juni</div>
-        <div class="range">bis 02.08.</div>
+        <div class="d">13.</div>
+        <div class="m">Sept</div>
       </div>
       <div class="body">
-        <span class="ort-badge">Starnberg <span class="km">· ~38 km</span></span>
-        <h3>Kultursommer Starnberg</h3>
-        <div class="meta">Bucentaurpark &amp; Open-Air am See · Konzerte, Theater, Kunst</div>
-        <p>Seit sechs Jahren fester Teil der Starnberger Kulturlandschaft: Open-Air-Konzerte, Performances, Ausstellungen und Stadtführungen am Seeufer – farbenfroh und federleicht.</p>
-        <span class="cat">Festival · Musik · Kunst</span>
+        <span class="ort-badge">Fünfseenland <span class="km">· ~20–40 km</span></span>
+        <h3>Tag des offenen Denkmals</h3>
+        <div class="meta">verschiedene Orte im Fünfseenland</div>
+        <p>Bundesweiter Aktionstag: Denkmäler, die sonst verschlossen sind, öffnen für einen Tag – im Fünfseenland mit Führungen an mehreren Orten. Am selben Tag startet in Dießen die Radtourenfahrt „5 Seen RTF".</p>
+        <span class="cat">Denkmal · Führungen</span>
         <div class="links">
-          <a class="btn" href="https://www.fuenfseenlandaktuell.de/kultur/kultursommer.html" target="_blank" rel="noopener">Programm</a>
+          <a class="btn" href="https://www.fuenfseenlandaktuell.de/" target="_blank" rel="noopener">Fünfseenland aktuell</a>
         </div>
       </div>
     </div>
 
-    <div class="ev fest">
+    <div class="ev fest" data-until="2026-12-23">
       <div class="date">
-        <div class="d">20.</div>
-        <div class="m">Juni</div>
-        <div class="range">19:00 Uhr</div>
-      </div>
-      <div class="body">
-        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
-        <h3>Álvaro Soler · Tollwood</h3>
-        <div class="meta">Tollwood-Sommerfestival · Musik-Arena, Olympiapark Süd</div>
-        <p>Mediterraner Pop zum Sommeranfang: Álvaro Soler bringt seine größten Hits in die Musik-Arena. Teil des Tollwood-Sommerfestivals (19.06.–19.07.) – im selben Line-up auch Jovanotti (IT) und ZAZ (FR). Mehr Südeuropa-Pop im Tab „Kultur".</p>
-        <span class="cat">Pop · Mediterran · Festival</span>
-        <div class="links">
-          <a class="btn ticket" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
-          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/alvaro-soler/" target="_blank" rel="noopener">Tollwood</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">09.</div>
-        <div class="m">Juli</div>
-        <div class="range">19:00 Uhr</div>
+        <div class="d">24.</div>
+        <div class="m">Nov</div>
+        <div class="range">bis 23.12.</div>
       </div>
       <div class="body">
         <span class="ort-badge">München <span class="km">· ~50 km</span></span>
-        <h3>Jovanotti · Tollwood</h3>
-        <div class="meta">Tollwood-Sommerfestival · Musik-Arena · Tour „L'ARCA DI LORÉ"</div>
-        <p>Italienische Lebensfreude in der Musik-Arena: Jovanotti, einer der größten Popstars Italiens, mit seinem neuen Bühnenprojekt. Teil des Tollwood-Sommerfestivals.</p>
-        <span class="cat">Pop · Italien · Festival</span>
+        <h3>Tollwood Winterfestival</h3>
+        <div class="meta">Theresienwiese · Markt der Ideen · Grand Chapiteau</div>
+        <p>Winter-Tollwood auf der Theresienwiese: Markt der Ideen, Bio-Gastronomie, Familienprogramm und Bühnenkunst – über 90 Prozent der Kulturveranstaltungen sind kostenfrei. Im Grand Chapiteau u. a. Gravity &amp; Other Myths mit „Ten Thousand Hours", Lewis Major „Triptych" und Galapiat Cirque. Am 31.12. folgt die große Silvesterparty.</p>
+        <span class="cat">Festival · Markt · Vorschau</span>
         <div class="links">
-          <a class="btn ticket" href="https://www.muenchenticket.de/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
-          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/jovanotti/" target="_blank" rel="noopener">Tollwood</a>
+          <a class="btn ticket" href="https://www.muenchenticket.de/spielstaette/tollwood-winterfestival/" target="_blank" rel="noopener">Tickets (München Ticket)</a>
+          <a class="btn" href="https://www.muenchen.de/veranstaltungen/tollwood-winterfestival-2026" target="_blank" rel="noopener">Infos &amp; Programm</a>
         </div>
       </div>
     </div>
 
-    <div class="ev fest">
-      <div class="date">
-        <div class="d">16.</div>
-        <div class="m">Juli</div>
-        <div class="range">ausverkauft</div>
-      </div>
-      <div class="body">
-        <span class="ort-badge">München <span class="km">· ~50 km</span></span>
-        <h3>ZAZ · Tollwood</h3>
-        <div class="meta">Tollwood-Sommerfestival · Musik-Arena · 19:00 Uhr · Album-Tour „Sains et saufs"</div>
-        <p>Die französische Ausnahmestimme zwischen Chanson, Pop und Jazz. Das Konzert ist bereits ausverkauft – ggf. lohnt der Blick auf Resale-Plattformen oder die Warteliste.</p>
-        <span class="cat">Chanson · Frankreich · Festival</span>
-        <div class="links">
-          <a class="btn" href="https://www.tollwood.de/veranstaltungen/2026/zaz-2-2/" target="_blank" rel="noopener">Tollwood</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ev">
+    <div class="ev" data-until="2026-12-01">
       <div class="date">
         <div class="d">01.</div>
         <div class="m">Dez</div>
@@ -1096,9 +1049,12 @@
   
     <footer>
     <strong>Lechtal Kultur</strong> — kuratierter Lokal-Newsletter für Schwifting, Landsberg am Lech und Gilching.<br>
-    Stand: 11. Juni 2026. Alle Angaben ohne Gewähr – Termine, Zeiten und Orte bitte vor Besuch beim Veranstalter prüfen.
+    Stand: 2. September 2026. Alle Angaben ohne Gewähr – Termine, Zeiten und Orte bitte vor Besuch beim Veranstalter prüfen.
     <div class="sources">
-      Quellen: erlebe.bayern / Bayern Tourismus · landsberg.de · kulturinlandsberg.de · lange-kunstnacht.de · osiander.de · regioactive.de · eventfinder.de · gilching.de &amp; events.gilching.de · kulturwoche-gilching.de · djk-wuermtal.de · cecina-gilching.de · cinema-italia.net · cervantes.es · institutfrancais.de · gemeinde-schwifting.de · Umkreis: ritterturnier.de / eventim · starnbergammersee.de · fuenfseenlandaktuell.de · diessen.de · buchheimmuseum.de · museum-landsberg.de · stadttheater-landsberg.de · landsberger-orgelsommer.de · klassikradio.de · muenchenticket.de · tollwood.de
+      Quellen: erlebe.bayern / Bayern Tourismus · landsberg.de &amp; veranstaltungen.landsberg.de · kulturinlandsberg.de · lange-kunstnacht.de · museum-landsberg.de · stadttheater-landsberg.de · landsberger-orgelsommer.de · rathauskonzerte-landsberg.de · gilching.de &amp; events.gilching.de · kulturwoche-gilching.de · cecina-gilching.de · cinema-italia.net · cervantes.es · institutfrancais.de · gemeinde-schwifting.de · Umkreis: fsff.de · starnbergammersee.de · fuenfseenlandaktuell.de · diessen.de · buchheimmuseum.de · muenchen.de · klassikradio.de · muenchenticket.de
+    </div>
+    <div class="sources">
+      Bildnachweise (Wikimedia Commons): Hero „<a href="https://commons.wikimedia.org/wiki/File:Landsberg_am_Lech_Lechwehr_963.jpg" target="_blank" rel="noopener">Lechwehr</a>" GFreihalter, CC BY-SA 3.0 · „<a href="https://commons.wikimedia.org/wiki/File:Bayertor_Landsberg_am_Lech_01.jpg" target="_blank" rel="noopener">Bayertor</a>" H.Helmlechner, CC BY-SA 4.0 · „<a href="https://commons.wikimedia.org/wiki/File:Landsberg_Stadttheater_01.jpg" target="_blank" rel="noopener">Stadttheater</a>" Anvilaquarius, CC0 · „<a href="https://commons.wikimedia.org/wiki/File:Gilching_Ortszentrum.jpg" target="_blank" rel="noopener">Gilching</a>" Cholo Aleman, CC BY-SA 3.0 · „<a href="https://commons.wikimedia.org/wiki/File:Typische_Tapa-Theke_in_Roses,_Katalonien_(Spanien).jpg" target="_blank" rel="noopener">Tapa-Theke</a>" Gordito1869, CC BY-SA 4.0 · „<a href="https://commons.wikimedia.org/wiki/File:Segelboot_Ammersee-2.jpg" target="_blank" rel="noopener">Segelboot Ammersee</a>" Rufus46, CC BY-SA 3.0
     </div>
   </footer>
   </div>
@@ -1115,6 +1071,7 @@
   </div>
 <!-- ============ RESTAURANTS ============ -->
   <div class="panel active" id="food" role="tabpanel" aria-labelledby="tab-food" tabindex="0">
+    <div class="secimg" role="img" aria-label="Kloster Andechs" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Andechs%2C_Kloster_Andechs-HB-04.jpg/1920px-Andechs%2C_Kloster_Andechs-HB-04.jpg')"></div>
     <p class="lead-note">Pro Haus sind alle Guide-Mitgliedschaften als Badges direkt an der Karte zusammengefasst – Michelin, Falstaff, Varta, Schlemmer Atlas, Gault&amp;Millau, Gusto &amp; Der Feinschmecker (Erläuterung im „Guide-Kompass" weiter unten). „Lokal-Top" = durchgängig hohe Gäste-Bewertungen, keine Sterne-Wertung. Entfernungen als ungefähre Pkw-Fahrzeit ab Schwifting (+ Luftlinie). Vor Besuch Öffnungszeiten und Reservierung prüfen.</p>
 
     <!-- Ring 1: Direkt -->
@@ -1678,6 +1635,7 @@
 
   <!-- ============ JUGEND & FAMILIE ============ -->
   <div class="panel" id="jung" role="tabpanel" aria-labelledby="tab-jung" tabindex="0">
+    <div class="secimg" role="img" aria-label="Achterbahn im Allgäu Skyline Park" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/5/56/Allgaeu-Skyline-Park_Skyline_Express-1.jpg')"></div>
     <p class="lead-note">Ausflüge und Action für Jugendliche (ca. 12–14) und die ganze Familie – sortiert nach Pkw-Fahrzeit ab Schwifting. Bei Freizeitparks und Hochseilgarten vorab Saison/Öffnung und Online-Buchung prüfen.</p>
 
     <section class="ring">
@@ -1840,10 +1798,14 @@
     <div class="sources">
       Quellen: guide.michelin.com · falstaff.com · varta-guide.de · schlemmer-atlas.de · gaultmillau.de · gusto-online.de · feinschmecker.de · heimat.bayern · fuenfseenland.de · romantikrestaurants.com · acquarello.com · lesdeux-muc.de · brasseriecolette.de · allgaeu.de · das-maxi.de · sonnenalp.de · slowfood.de · seehaus.de · teufelskueche-landsberg.de · komoot.com · outdooractive.com · bayregio.de &amp; bayregio-ll.de · ammersee-region.de · allgaeu.de · seen.de · ammersoul.com · bad-woerishofen.de · abenteuer-freizeitpark.de · hochseilgarten-ammersee.de · laserzone.de · institutfrancais.de · cervantes.es
     </div>
+    <div class="sources">
+      Bildnachweise (Wikimedia Commons): Hero „<a href="https://commons.wikimedia.org/wiki/File:Landsberg_am_Lech_Lechwehr_963.jpg" target="_blank" rel="noopener">Lechwehr</a>" GFreihalter, CC BY-SA 3.0 · „<a href="https://commons.wikimedia.org/wiki/File:Andechs,_Kloster_Andechs-HB-04.jpg" target="_blank" rel="noopener">Kloster Andechs</a>" Boschfoto, CC BY-SA 3.0 · „<a href="https://commons.wikimedia.org/wiki/File:Allgaeu-Skyline-Park_Skyline_Express-1.jpg" target="_blank" rel="noopener">Skyline Park</a>" Rufus46, CC BY-SA 4.0
+    </div>
   </footer>
   </div>
 
   <div class="page" id="page-kultur">
+    <div class="secimg" role="img" aria-label="Nationaltheater München" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/November_2007%2C_Nationaltheater_M%C3%BCnchen.jpg/1920px-November_2007%2C_Nationaltheater_M%C3%BCnchen.jpg')"></div>
     <p class="intro">Die dauerhaften Kulturorte der Region – Bühnen, Konzertreihen und Museen, die das ganze Jahr über bespielt werden. Ergänzend zu den datierten Terminen unter „Aktuelles". Sortiert nach Pkw-Fahrzeit ab Schwifting, bis hinein nach München und Augsburg.</p>
 
     <p class="lead-note" style="margin-bottom:14px">Tipp: Aktuelle Spielpläne und Ausstellungen wechseln laufend – die Links führen direkt zu den Programmseiten der Häuser. Die großen Häuser in München/Augsburg lohnen einen geplanten Abend.</p>
@@ -2014,6 +1976,7 @@
         <h2>München · Musik nach Sprachraum</h2>
         <span class="dist">Pop · ES · FR · IT · RU</span>
       </div>
+      <div class="secimg" role="img" aria-label="Tollwood-Festival München" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Tollwood_M%C3%BCnchen.jpg/1920px-Tollwood_M%C3%BCnchen.jpg')"></div>
 
       <p class="lead-note" style="margin-bottom:14px">Feste Anlaufstellen für Konzerte aus dem spanischen, französischen, italienischen und russischen Kulturraum – von Pop bis Klassik. Einzeltermine wechseln, die Links führen zu Programm bzw. Ticketkassen.</p>
 
@@ -2094,6 +2057,7 @@
       <strong>Lechtal · Kultur</strong> — Dauerübersicht der Kulturhäuser von Landsberg bis München &amp; Augsburg (~100 km). Spielpläne und Ausstellungen wechseln laufend; Termine über die verlinkten Programmseiten.<br>
       Stand: 11. Juni 2026. Alle Angaben ohne Gewähr.
       <div class="sources">Quellen: stadttheater-landsberg.de · museum-landsberg.de · kulturinlandsberg.de · gilching.de · kulturwoche-gilching.de · buchheimmuseum.de · staatstheater-augsburg.de · staatsoper.de · gaertnerplatztheater.de · muenchner-kammerspiele.de · lenbachhaus.de · pinakothek.de · gasteig.de · cervantes.es · institutfrancais.de · mir-ev.de · muenchenticket.de · in-muenchen.de · klassikradio.de · top-fm.de · tollwood.de · olympiapark.de · eventim.de</div>
+      <div class="sources">Bildnachweise (Wikimedia Commons): Hero „<a href="https://commons.wikimedia.org/wiki/File:Landsberg_am_Lech_Lechwehr_963.jpg" target="_blank" rel="noopener">Lechwehr</a>" GFreihalter, CC BY-SA 3.0 · „<a href="https://commons.wikimedia.org/wiki/File:November_2007,_Nationaltheater_M%C3%BCnchen.jpg" target="_blank" rel="noopener">Nationaltheater</a>" Syced, CC0 · „<a href="https://commons.wikimedia.org/wiki/File:Tollwood_M%C3%BCnchen.jpg" target="_blank" rel="noopener">Tollwood</a>" Edelmauswaldgeist, CC0</div>
     </footer>
 
   </div>
@@ -2148,6 +2112,19 @@
     if(totop)totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
     onScroll();
   })();
+</script>
+<script>
+(function(){
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  var today=iso(new Date());
+  document.querySelectorAll("[data-until]").forEach(function(el){
+    if(el.getAttribute("data-until")<today) el.classList.add("is-past");
+  });
+  // leere Agenda-Listen ausblenden
+  document.querySelectorAll(".agenda").forEach(function(a){
+    if(!a.querySelector(".row:not(.is-past)")) a.classList.add("is-past");
+  });
+})();
 </script>
 </body>
 </html>
